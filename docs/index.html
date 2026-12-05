@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Spanish Cities · Flags and coats of arms of Spain</title>
+<title>Spanish Cities</title>
 <meta name="description" content="Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms. Includes a quiz.">
 <meta name="keywords" content="Spain, Spanish cities, autonomous communities, provinces, municipalities, flags, coats of arms, INE codes, España, banderas, escudos, provincias, municipios, comunidades autónomas">
 <meta name="author" content="ByMykel">
@@ -17,7 +17,7 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bymykel.github.io/spanish-cities/">
-<meta property="og:title" content="Spanish Cities · Flags and coats of arms of Spain">
+<meta property="og:title" content="Spanish Cities">
 <meta property="og:description" content="Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms.">
 <meta property="og:image" content="https://raw.githubusercontent.com/ByMykel/spanish-cities/main/docs/og-image.png">
 <meta property="og:image:alt" content="Spanish Cities · flags and coats of arms of Spain">
@@ -25,7 +25,7 @@
 <meta property="og:locale:alternate" content="es_ES">
 <meta property="og:site_name" content="Spanish Cities">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Spanish Cities · Flags and coats of arms of Spain">
+<meta name="twitter:title" content="Spanish Cities">
 <meta name="twitter:description" content="Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/ByMykel/spanish-cities/main/docs/og-image.png">
 
@@ -833,7 +833,7 @@ function render() {
   // A quiz link opened in a fresh tab has no game yet: show the setup.
   if (quiz && Q.stage === 'play' && !Q.q) Q.stage = 'setup';
   const [head, body, title] = quiz ? quizView() : exploreView();
-  document.title = title ? `${title} · ${L.brand}` : `${L.brand} · ${L.homeTitle}`;
+  document.title = title ? `${title} · ${L.brand}` : L.brand;
   const dark = document.documentElement.classList.contains('dark');
   app.innerHTML = `
   <header class="site-header"><div class="container">
