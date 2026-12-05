@@ -1,1630 +1,992 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Primary Meta Tags -->
-    <title>All Spanish Cities - Explore Spain's Autonomies, Provinces & Cities</title>
-    <meta name="title" content="All Spanish Cities - Explore Spain's Autonomies, Provinces & Cities">
-    <meta name="description" content="Discover all 8,132 Spanish cities, 52 provinces, and 19 autonomies. Browse flags, coats of arms, and official codes from INE. Free open-source library for developers.">
-    <meta name="keywords" content="Spain, Spanish cities, autonomies, provinces, flags, coat of arms, INE codes, municipalities, España, ciudades, provincias, comunidades autónomas">
-    <meta name="author" content="ByMykel">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://bymykel.github.io/spanish-cities/">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <link rel="apple-touch-icon" href="icon.svg">
-
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#c60b1e">
-    <meta name="msapplication-TileColor" content="#c60b1e">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bymykel.github.io/spanish-cities/">
-    <meta property="og:title" content="All Spanish Cities - Explore Spain's Autonomies, Provinces & Cities">
-    <meta property="og:description" content="Discover all 8,132 Spanish cities, 52 provinces, and 19 autonomies. Browse flags, coats of arms, and official codes. Free open-source library.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/ByMykel/spanish-cities/main/docs/og-image.png">
-    <meta property="og:image:alt" content="All Spanish Cities - Browse Spain's geographic data">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:site_name" content="All Spanish Cities">
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://bymykel.github.io/spanish-cities/">
-    <meta name="twitter:title" content="All Spanish Cities - Explore Spain's Autonomies, Provinces & Cities">
-    <meta name="twitter:description" content="Discover all 8,132 Spanish cities, 52 provinces, and 19 autonomies. Browse flags, coats of arms, and official codes.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/ByMykel/spanish-cities/main/docs/og-image.png">
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "All Spanish Cities",
-        "description": "Explore all Spanish autonomies, provinces, and cities with their flags and coats of arms",
-        "url": "https://bymykel.github.io/spanish-cities/",
-        "applicationCategory": "Reference",
-        "operatingSystem": "Any",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "author": {
-            "@type": "Person",
-            "name": "ByMykel",
-            "url": "https://github.com/ByMykel"
-        },
-        "sourceOrganization": {
-            "@type": "Organization",
-            "name": "INE (Instituto Nacional de Estadística)",
-            "url": "https://www.ine.es/"
-        }
-    }
-    </script>
-
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://raw.githubusercontent.com">
-
-    <!-- DNS Prefetch -->
-    <link rel="dns-prefetch" href="https://upload.wikimedia.org">
-
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --color-primary: #c60b1e;
-            --color-primary-dark: #a00918;
-            --color-secondary: #ffc400;
-            --color-bg: #fafafa;
-            --color-surface: #ffffff;
-            --color-text: #1a1a2e;
-            --color-text-secondary: #64748b;
-            --color-border: #e2e8f0;
-            --color-border-light: #f1f5f9;
-            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
-            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
-            --radius-sm: 0.5rem;
-            --radius-md: 0.75rem;
-            --radius-lg: 1rem;
-            --radius-xl: 1.5rem;
-            --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--color-bg);
-            color: var(--color-text);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--color-primary) 0%, #8b0a16 100%);
-            color: white;
-            padding: 3rem 1.5rem 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 2rem;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logo svg {
-            width: 2.5rem;
-            height: 2.5rem;
-            fill: white;
-        }
-
-        .logo-text {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .hero-links {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .github-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: var(--radius-md);
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: background var(--transition);
-        }
-
-        .github-link:hover {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
-        .github-link svg {
-            width: 1.25rem;
-            height: 1.25rem;
-        }
-
-        .hero-main {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.03em;
-        }
-
-        .hero p {
-            font-size: 1.125rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-        }
-
-        /* Search Section */
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .search-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 1.25rem;
-            color: var(--color-text-secondary);
-            pointer-events: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .search-icon svg {
-            width: 1.25rem;
-            height: 1.25rem;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 1rem 3rem 1rem 3.5rem;
-            font-size: 1rem;
-            font-family: inherit;
-            border: none;
-            border-radius: var(--radius-xl);
-            background: var(--color-surface);
-            box-shadow: var(--shadow-xl);
-            outline: none;
-            transition: box-shadow var(--transition);
-        }
-
-        .search-input::placeholder {
-            color: var(--color-text-secondary);
-        }
-
-        .search-input:focus {
-            box-shadow: var(--shadow-xl), 0 0 0 3px rgba(198, 11, 30, 0.2);
-        }
-
-        .search-clear {
-            position: absolute;
-            right: 1rem;
-            background: var(--color-border);
-            border: none;
-            width: 1.75rem;
-            height: 1.75rem;
-            border-radius: 50%;
-            cursor: pointer;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            transition: background var(--transition);
-        }
-
-        .search-clear:hover {
-            background: var(--color-text-secondary);
-        }
-
-        .search-clear:hover svg {
-            color: white;
-        }
-
-        .search-clear svg {
-            width: 0.875rem;
-            height: 0.875rem;
-            color: var(--color-text-secondary);
-        }
-
-        .search-clear.visible {
-            display: flex;
-        }
-
-        /* Navigation Tabs */
-        .nav-section {
-            background: var(--color-surface);
-            border-bottom: 1px solid var(--color-border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 0.25rem;
-            background: var(--color-border-light);
-            padding: 0.25rem;
-            border-radius: var(--radius-lg);
-        }
-
-        .tab {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.625rem 1.25rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            border-radius: var(--radius-md);
-            transition: background var(--transition), border-color var(--transition), color var(--transition);
-            white-space: nowrap;
-        }
-
-        .tab:hover {
-            color: var(--color-text);
-        }
-
-        .tab.active {
-            background: var(--color-surface);
-            color: var(--color-text);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .tab-count {
-            font-size: 0.75rem;
-            padding: 0.125rem 0.5rem;
-            background: var(--color-border-light);
-            border-radius: 999px;
-            color: var(--color-text-secondary);
-        }
-
-        .tab.active .tab-count {
-            background: var(--color-primary);
-            color: white;
-        }
-
-        .results-info {
-            font-size: 0.875rem;
-            color: var(--color-text-secondary);
-        }
-
-        .results-count {
-            font-weight: 600;
-            color: var(--color-text);
-        }
-
-        /* Filters */
-        .filters {
-            display: none;
-            gap: 0.5rem;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-
-        .filters.visible {
-            display: flex;
-        }
-
-        .filter-select {
-            font-family: inherit;
-            font-size: 0.875rem;
-            padding: 0.5rem 0.75rem;
-            border: none;
-            border-radius: var(--radius-md);
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            cursor: pointer;
-            outline: none;
-            transition: background var(--transition);
-            appearance: none;
-        }
-
-        .filter-select option {
-            color: var(--color-text);
-            background: var(--color-surface);
-        }
-
-        .filter-select:hover,
-        .filter-select:focus {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .filters-clear {
-            font-family: inherit;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.8);
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem 0.25rem;
-            display: none;
-        }
-
-        .filters-clear.visible {
-            display: inline;
-        }
-
-        .filters-clear:hover {
-            color: white;
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .filter-select {
-                flex: 1;
-                min-width: 0;
-            }
-        }
-
-        /* Main Content */
-        .main {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
-        /* Cards Grid */
-        .items {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        /* Card */
-        .card {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            border: 1px solid var(--color-border);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            /* Belongs on the card, not the grid: on the grid it only pays off
-               while the whole list is offscreen. */
-            content-visibility: auto;
-            contain-intrinsic-size: auto 260px;
-        }
-
-        .card__media {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 160px;
-            background: var(--color-border-light);
-        }
-
-        .card__media-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card__media-item:first-child {
-            border-right: 1px solid var(--color-border);
-        }
-
-        .card__media-item img {
-            max-width: 100%;
-            max-height: 120px;
-            object-fit: contain;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .card__media-item img.loaded {
-            opacity: 1;
-        }
-
-        .card__media-item.loading {
-            background: var(--color-border-light);
-            animation: shimmer 1.5s infinite ease-in-out;
-        }
-
-        .card__media-label {
-            position: absolute;
-            bottom: 0.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.625rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--color-text-secondary);
-            background: rgba(255, 255, 255, 0.9);
-            padding: 0.125rem 0.5rem;
-            border-radius: 999px;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .card:hover .card__media-label {
-            opacity: 1;
-        }
-
-        /* Download button */
-        .card__download {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            width: 2rem;
-            height: 2rem;
-            background: rgba(255, 255, 255, 0.95);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transform: translateY(-4px);
-            transition: opacity 0.15s ease, transform 0.15s ease, background 0.15s ease;
-            z-index: 2;
-        }
-
-        .card__download svg {
-            width: 1rem;
-            height: 1rem;
-            color: var(--color-text-secondary);
-            transition: color 0.15s ease;
-        }
-
-        .card__download:hover {
-            background: var(--color-primary);
-            border-color: var(--color-primary);
-        }
-
-        .card__download:hover svg {
-            color: white;
-        }
-
-        .card__download:active {
-            transform: translateY(0) scale(0.95);
-        }
-
-        .card__download.downloading {
-            pointer-events: none;
-        }
-
-        .card__download.downloading svg {
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .card__media-item:hover .card__download {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Reduce motion for users who prefer it */
-        @media (prefers-reduced-motion: reduce) {
-            .card,
-            .card::after,
-            .card__media-item img,
-            .card__media-label,
-            .card__download {
-                transition: none;
-            }
-            .card__media-item.loading,
-            .loading-skeleton .card__media,
-            .card__download.downloading svg {
-                animation: none;
-            }
-        }
-
-        .card__content {
-            padding: 1rem 1.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            border-top: 1px solid var(--color-border);
-            background: var(--color-surface);
-        }
-
-        .card__name {
-            font-weight: 600;
-            font-size: 0.9375rem;
-            color: var(--color-text);
-            line-height: 1.3;
-        }
-
-        .card__code {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--color-text-secondary);
-            background: var(--color-border-light);
-            padding: 0.25rem 0.625rem;
-            border-radius: var(--radius-sm);
-            flex-shrink: 0;
-        }
-
-        /* Empty placeholder for missing images */
-        .card__media-item--empty {
-            background: var(--color-border-light);
-        }
-
-        .card__media-item--empty::after {
-            content: '';
-            width: 3rem;
-            height: 3rem;
-            opacity: 0.3;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='1.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z'/%3E%3C/svg%3E");
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-        }
-
-        /* Empty State */
-        .empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-
-        .empty-state svg {
-            width: 4rem;
-            height: 4rem;
-            color: var(--color-border);
-            margin-bottom: 1rem;
-        }
-
-        .empty-state h3 {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: var(--color-text);
-        }
-
-        .empty-state p {
-            color: var(--color-text-secondary);
-            font-size: 0.9375rem;
-        }
-
-        /* Loading State */
-        .loading-skeleton {
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            border: 1px solid var(--color-border);
-        }
-
-        .loading-skeleton .card__media {
-            min-height: 160px;
-            background: var(--color-border-light);
-            animation: shimmer 1.5s infinite ease-in-out;
-        }
-
-        .loading-skeleton .card__content {
-            padding: 1rem 1.25rem;
-            border-top: 1px solid var(--color-border);
-        }
-
-        .loading-skeleton .skeleton-text {
-            height: 1rem;
-            width: 60%;
-            background: var(--color-border-light);
-            border-radius: var(--radius-sm);
-        }
-
-        @keyframes shimmer {
-            0%, 100% {
-                opacity: 0.6;
-            }
-            50% {
-                opacity: 1;
-            }
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--color-border);
-            margin-top: 2rem;
-            color: var(--color-text-secondary);
-            font-size: 0.875rem;
-        }
-
-        .footer a {
-            color: var(--color-primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero {
-                padding: 2rem 1rem 1.5rem;
-            }
-
-            .hero h1 {
-                font-size: 1.75rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .hero-top {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .nav-container {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 0.75rem 1rem;
-            }
-
-            .tabs {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .tab {
-                padding: 0.5rem 0.75rem;
-                font-size: 0.8125rem;
-            }
-
-            .tab-count {
-                display: none;
-            }
-
-            .results-info {
-                text-align: center;
-            }
-
-            .main {
-                padding: 1.5rem 1rem;
-            }
-
-            .items {
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-                gap: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .items {
-                grid-template-columns: 1fr;
-            }
-
-            .github-link span {
-                display: none;
-            }
-        }
-
-        /* Scroll to top button */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 3rem;
-            height: 3rem;
-            background: var(--color-primary);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-lg);
-            opacity: 0;
-            visibility: hidden;
-            transition: background var(--transition), border-color var(--transition), color var(--transition);
-            z-index: 50;
-        }
-
-        .scroll-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .scroll-top:hover {
-            background: var(--color-primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .scroll-top svg {
-            width: 1.25rem;
-            height: 1.25rem;
-        }
-
-        /* Pagination */
-        .pagination {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.25rem;
-            padding: 2rem 0 0;
-            grid-column: 1 / -1;
-        }
-
-        .pagination__btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 2.25rem;
-            height: 2.25rem;
-            padding: 0 0.5rem;
-            font-family: inherit;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--color-text-secondary);
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: background var(--transition), border-color var(--transition), color var(--transition);
-            text-decoration: none;
-        }
-
-        .pagination__btn:hover:not(:disabled):not(.pagination__btn--active) {
-            color: var(--color-text);
-            border-color: var(--color-text-secondary);
-        }
-
-        .pagination__btn--active {
-            background: var(--color-primary);
-            color: white;
-            border-color: var(--color-primary);
-        }
-
-        .pagination__btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .pagination__btn svg {
-            width: 1rem;
-            height: 1rem;
-        }
-
-        .pagination__ellipsis {
-            min-width: 2.25rem;
-            height: 2.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.875rem;
-            color: var(--color-text-secondary);
-        }
-
-        @media (max-width: 768px) {
-            .pagination {
-                gap: 0.125rem;
-            }
-
-            .pagination__btn {
-                min-width: 2rem;
-                height: 2rem;
-                font-size: 0.8125rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Spanish Cities · Flags and coats of arms of Spain</title>
+<meta name="description" content="Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms. Includes a quiz.">
+<meta name="keywords" content="Spain, Spanish cities, autonomous communities, provinces, municipalities, flags, coats of arms, INE codes, España, banderas, escudos, provincias, municipios, comunidades autónomas">
+<meta name="author" content="ByMykel">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bymykel.github.io/spanish-cities/">
+
+<link rel="icon" type="image/svg+xml" href="flag-es.svg">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bymykel.github.io/spanish-cities/">
+<meta property="og:title" content="Spanish Cities · Flags and coats of arms of Spain">
+<meta property="og:description" content="Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms.">
+<meta property="og:image" content="https://raw.githubusercontent.com/ByMykel/spanish-cities/main/docs/og-image.png">
+<meta property="og:image:alt" content="Spanish Cities · flags and coats of arms of Spain">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:site_name" content="Spanish Cities">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spanish Cities · Flags and coats of arms of Spain">
+<meta name="twitter:description" content="Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/ByMykel/spanish-cities/main/docs/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Spanish Cities",
+  "description": "Browse the flags and coats of arms of every autonomous community, province and municipality in Spain.",
+  "url": "https://bymykel.github.io/spanish-cities/",
+  "applicationCategory": "Reference",
+  "operatingSystem": "Any",
+  "inLanguage": ["en", "es"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "ByMykel", "url": "https://github.com/ByMykel" },
+  "sourceOrganization": { "@type": "Organization", "name": "INE (Instituto Nacional de Estadística)", "url": "https://www.ine.es/" }
+}
+</script>
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+  // Apply the theme before first paint so dark mode doesn't flash light.
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || (!saved && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch {}
+</script>
+
+<style>
+  /* shadcn/ui zinc tokens */
+  :root {
+    --background: #ffffff; --foreground: #09090b;
+    --muted: #f4f4f5; --muted-foreground: #71717a;
+    --accent: #f4f4f5; --border: #e4e4e7; --input: #e4e4e7; --ring: #a1a1aa;
+    --primary: #18181b; --primary-foreground: #fafafa;
+    --tile-bg: #f4f4f5;
+    --radius: .5rem;
+  }
+  /* Softer dark: zinc-900 base instead of near-black. */
+  .dark {
+    --background: #18181b; --foreground: #fafafa;
+    --muted: #27272a; --muted-foreground: #a1a1aa;
+    --accent: #2e2e33; --border: #34343a; --input: #3f3f46; --ring: #71717a;
+    --primary: #fafafa; --primary-foreground: #18181b;
+    --tile-bg: #232327;
+    color-scheme: dark;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; border-color: var(--border); }
+  html { -webkit-font-smoothing: antialiased; }
+  body { font-family: Geist, Inter, system-ui, sans-serif; background: var(--background); color: var(--foreground); font-size: 14px; line-height: 1.5; }
+  #app { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; width: 100%; }
+  button, input, select { font: inherit; color: inherit; }
+  /* No browser blue/purple (visited) link colours: links inherit and style themselves. */
+  a, a:visited { color: inherit; text-decoration: none; }
+  button { cursor: pointer; background: none; border: 0; }
+  img { display: block; }
+  svg.i { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .muted { color: var(--muted-foreground); }
+  .strong { font-weight: 500; color: var(--foreground); }
+  .link { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); cursor: pointer; }
+  .link:hover { text-decoration-color: var(--foreground); }
+  .link-plain { cursor: pointer; }
+  .link-plain:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .kbd { font-size: 11px; border: 1px solid var(--border); background: var(--muted); border-radius: 4px; padding: 0 .3rem; color: var(--muted-foreground); line-height: 18px; }
+
+  /* header */
+  .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(8px); }
+  .site-header .container { height: 56px; display: flex; align-items: center; gap: 1.5rem; }
+  .logo { font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .nav { display: flex; gap: 1.25rem; }
+  .nav a { color: var(--muted-foreground); transition: color .15s; cursor: pointer; }
+  .nav a:hover, .nav a.on { color: var(--foreground); }
+  .header-right { margin-left: auto; display: flex; align-items: center; gap: .25rem; }
+  .lang { display: inline-flex; height: 32px; align-items: center; padding: 3px; margin-right: .25rem; background: var(--muted); border-radius: var(--radius); }
+  .lang button { display: inline-flex; align-items: center; gap: .375rem; height: 100%; padding: 0 .5rem; border-radius: calc(var(--radius) - 2px); font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+  .lang button.on { background: var(--background); color: var(--foreground); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .dark .lang button.on { background: var(--accent); }
+  .lang img { width: 14px; height: 14px; }
+  .lang button:not(.on) img { opacity: .6; }
+
+  /* footer */
+  .site-footer { border-top: 1px solid var(--border); margin-top: 2rem; }
+  .site-footer .container { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.25rem; padding-bottom: 1.25rem; color: var(--muted-foreground); font-size: 13px; }
+  .site-footer a:hover { color: var(--foreground); }
+
+  /* buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 36px; padding: 0 1rem; border-radius: var(--radius); font-weight: 500; white-space: nowrap; transition: background .15s, color .15s, opacity .15s; }
+  .btn-outline { border: 1px solid var(--input); background: var(--background); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .btn-outline:hover, .btn-ghost:hover { background: var(--accent); }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-primary:hover { opacity: .9; }
+  .btn-icon { width: 36px; padding: 0; }
+  .btn-sm { height: 32px; padding: 0 .75rem; font-size: 13px; }
+  .btn-sm.btn-icon { width: 32px; padding: 0; }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+  .btn .kbd-dark { background: transparent; border-color: color-mix(in srgb, var(--primary-foreground) 30%, transparent); color: inherit; opacity: .7; }
+  /* Any row of buttons: always spaced, wherever it is used. */
+  .actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+
+  /* tabs / segmented control (shadcn Tabs) */
+  .tabs { display: inline-flex; height: 36px; align-items: center; background: var(--muted); border-radius: var(--radius); padding: 3px; color: var(--muted-foreground); max-width: 100%; overflow-x: auto; }
+  .tabs button { height: 100%; padding: 0 .75rem; border-radius: calc(var(--radius) - 2px); font-weight: 500; white-space: nowrap; transition: color .15s, background .15s; }
+  .tabs button:hover { color: var(--foreground); }
+  .tabs button.on { background: var(--background); color: var(--foreground); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .dark .tabs button.on { background: var(--accent); }
+
+  /* page heading + breadcrumb */
+  .page-head { padding: 2rem 0 1.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+  .page-head h1 { font-size: 30px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+  .page-head p { color: var(--muted-foreground); font-size: 16px; margin-top: .125rem; max-width: 640px; }
+  .crumbs-row { padding-bottom: 1.25rem; }
+  .breadcrumb { display: flex; align-items: center; gap: .375rem; color: var(--muted-foreground); flex-wrap: wrap; }
+  .breadcrumb a { cursor: pointer; transition: color .15s; }
+  .breadcrumb a:hover { color: var(--foreground); }
+  .breadcrumb .cur { color: var(--foreground); font-weight: 500; }
+  .breadcrumb svg { width: 14px; height: 14px; }
+
+  /* place header: big flag + coat of arms, name, facts, actions */
+  .region { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start; padding-bottom: 2rem; }
+  .region .marks { display: grid; grid-template-columns: 180px 180px; gap: .5rem; }
+  .region .marks .tile { height: 180px; padding: 1.25rem; }
+  .region .marks button.tile { width: 100%; cursor: zoom-in; transition: background .15s; }
+  .region .marks button.tile:hover { background: color-mix(in srgb, var(--tile-bg) 85%, var(--foreground) 6%); }
+  .region .kind { color: var(--muted-foreground); font-size: 13px; }
+  .region h1 { font-size: 30px; font-weight: 700; letter-spacing: -.025em; line-height: 1.2; }
+  .region .actions { margin-top: 1.25rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem 1.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .facts dt { font-size: 12px; color: var(--muted-foreground); }
+  .facts dd { font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .facts dd small { font-size: 12px; font-weight: 400; color: var(--muted-foreground); }
+  .facts dd a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); cursor: pointer; }
+  .facts dd a:hover { text-decoration-color: var(--foreground); }
+
+  /* list heading, search */
+  .list-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted-foreground); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+  .list-head .right { display: flex; align-items: center; gap: 1rem; }
+  .group-label { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; font-weight: 500; }
+  .group-label span:last-child { color: var(--muted-foreground); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .input-wrap { position: relative; display: flex; align-items: center; width: 300px; }
+  .input-wrap > svg { position: absolute; left: .625rem; color: var(--muted-foreground); pointer-events: none; }
+  .input { height: 36px; width: 100%; border: 1px solid var(--input); border-radius: var(--radius); background: transparent; padding: 0 2rem 0 2.1rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); outline: none; }
+  .input::placeholder { color: var(--muted-foreground); }
+  .input:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent); }
+  .input-wrap .kbd { position: absolute; right: .5rem; }
+  .input-wrap .clear { position: absolute; right: .25rem; color: var(--muted-foreground); }
+
+  /* gallery: columns fill the row, every tile is the same square */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem 1rem; padding: 1.25rem 0 1.75rem; }
+  .g-item { cursor: pointer; min-width: 0; }
+  .g-item .media { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem; }
+  .g-item .tile { aspect-ratio: 1; padding: 1rem; transition: background .15s; }
+  .g-item:hover .tile { background: color-mix(in srgb, var(--tile-bg) 85%, var(--foreground) 6%); }
+  .g-item .title { font-weight: 500; margin-top: .6rem; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: .25rem; }
+  .g-item .title svg { width: 14px; height: 14px; color: var(--muted-foreground); transition: transform .15s; }
+  .g-item:hover .title svg { transform: translateX(2px); }
+  .g-item .sub { font-size: 12px; color: var(--muted-foreground); min-height: 18px; }
+
+  /* image tiles + loading spinner */
+  .tile { position: relative; display: flex; align-items: center; justify-content: center; background: var(--tile-bg); border-radius: var(--radius); min-width: 0; }
+  .tile img { max-width: 100%; max-height: 100%; object-fit: contain; transition: opacity .2s ease; }
+  .tile .none { font-size: 12px; color: var(--muted-foreground); text-align: center; }
+  .tile.thumb { width: 36px; height: 36px; padding: 4px; border-radius: calc(var(--radius) - 2px); flex-shrink: 0; }
+  .is-loading img { opacity: 0; }
+  .is-loading::after { content: ''; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--muted-foreground) 25%, transparent); border-top-color: var(--muted-foreground); animation: spin .7s linear infinite; }
+  .tile.thumb.is-loading::after { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  /* Transparent layer over quiz images: right-click / drag hit this, not the <img>, so the file name stays hidden. */
+  .shield { position: absolute; inset: 0; }
+
+  /* municipality page: previous / next */
+  .prev-next { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .pn { display: flex; align-items: center; gap: .75rem; border: 1px solid var(--border); border-radius: .75rem; padding: .75rem 1rem; text-align: left; transition: background .15s, border-color .15s; }
+  .pn:hover { background: color-mix(in srgb, var(--muted) 50%, transparent); border-color: var(--ring); }
+  .pn.next { justify-content: flex-end; text-align: right; }
+  .pn .muted { font-size: 12px; }
+
+  /* empty + error states */
+  .empty { border: 1px dashed var(--border); border-radius: .75rem; padding: 3rem 1rem; text-align: center; margin: 1.5rem 0 4rem; }
+  .empty h3 { font-weight: 600; font-size: 15px; }
+  .empty p { color: var(--muted-foreground); margin: .25rem auto 1rem; max-width: 440px; }
+
+  /* pagination */
+  .pagination { display: flex; justify-content: center; align-items: center; gap: .25rem; padding: .5rem 0 2rem; flex-wrap: wrap; }
+  .pagination .btn.on { border: 1px solid var(--input); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .pagination .dots { width: 36px; text-align: center; color: var(--muted-foreground); }
+
+  /* full-screen image viewer */
+  .viewer { position: fixed; inset: 0; height: 100dvh; z-index: 100; display: grid; grid-template-rows: auto 1fr auto; background: rgba(0,0,0,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fafafa; animation: vfade .15s ease-out; }
+  @keyframes vfade { from { opacity: 0; } }
+  .viewer-top, .viewer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.5rem; }
+  .viewer-name { font-weight: 600; }
+  .viewer-kind { color: #a1a1aa; font-size: 13px; }
+  /* The image box fills exactly the free space; object-fit: contain scales the whole image into it, never cropping. */
+  .viewer-stage { position: relative; min-height: 0; overflow: hidden; }
+  .viewer-stage img { position: absolute; inset: .5rem 1.5rem; width: calc(100% - 3rem); height: calc(100% - 1rem); max-width: 900px; margin: 0 auto; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(0,0,0,.4)); transition: opacity .2s ease; }
+  .viewer-stage.is-loading::after { width: 28px; height: 28px; margin: -14px 0 0 -14px; border-color: rgba(255,255,255,.2); border-top-color: #fafafa; }
+  .viewer-btn { color: #fafafa; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); }
+  .viewer-btn:hover { background: rgba(255,255,255,.14); }
+  .viewer .kbd { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.15); color: #d4d4d8; }
+  .viewer-seg { display: inline-flex; padding: 3px; border-radius: var(--radius); background: rgba(255,255,255,.08); }
+  .viewer-seg button { height: 30px; padding: 0 .75rem; border-radius: calc(var(--radius) - 2px); color: #a1a1aa; font-weight: 500; }
+  .viewer-seg button.on { background: rgba(255,255,255,.16); color: #fafafa; }
+
+  /* quiz */
+  .q-meta { display: flex; gap: 1.25rem; font-size: 13px; }
+  .q-meta b { color: var(--foreground); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .q-progress { height: 4px; background: var(--muted); border-radius: 999px; overflow: hidden; margin-top: 1rem; }
+  .q-progress i { display: block; height: 100%; background: var(--primary); transition: width .3s ease; }
+  .q-layout { display: grid; grid-template-columns: 360px 1fr; gap: 2.5rem; align-items: start; padding: 2rem 0 2rem; }
+  .q-art .tile { width: 100%; aspect-ratio: 1; padding: 2rem; cursor: zoom-in; transition: background .15s; }
+  .q-art .tile:hover { background: color-mix(in srgb, var(--tile-bg) 85%, var(--foreground) 6%); }
+  .q-kind { color: var(--muted-foreground); font-size: 13px; }
+  .q-ask { font-size: 22px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; margin: .125rem 0 1.25rem; }
+  .q-opts { display: grid; gap: .5rem; max-width: 520px; }
+  .q-opt { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .5rem .875rem; border: 1px solid var(--input); border-radius: var(--radius); text-align: left; font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: background .15s, border-color .15s, opacity .15s; }
+  .q-opt span:nth-child(2) { flex: 1; }
+  .q-opt:hover:not(:disabled) { background: var(--accent); }
+  .q-opt:disabled { cursor: default; }
+  .q-opt.right { border-color: #16a34a; background: color-mix(in srgb, #16a34a 8%, var(--background)); }
+  .q-opt.right svg { color: #16a34a; }
+  .q-opt.wrong { border-color: #dc2626; background: color-mix(in srgb, #dc2626 8%, var(--background)); }
+  .q-opt.wrong svg { color: #dc2626; }
+  .q-opt.dim { opacity: .45; }
+  .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 36px; margin-top: 1.25rem; max-width: 520px; }
+  .q-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .75rem; margin-top: 1rem; }
+  .q-preset { display: grid; gap: .25rem; align-content: start; text-align: left; border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; transition: background .15s, border-color .15s; }
+  .q-preset:hover { background: color-mix(in srgb, var(--muted) 50%, transparent); border-color: var(--ring); }
+  .q-preset .muted { font-size: 13px; }
+  .q-preset-imgs { display: flex; gap: .375rem; margin-bottom: .625rem; }
+  .q-form { margin: 1rem 0 2rem; border: 1px solid var(--border); border-radius: .75rem; }
+  .q-row-f { display: grid; grid-template-columns: 140px 1fr; gap: 1rem; align-items: center; padding: .875rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .q-label { font-weight: 500; }
+  .q-inline { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .q-select { position: relative; display: inline-flex; }
+  .q-select select { appearance: none; height: 36px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--background); color: var(--foreground); padding: 0 2rem 0 .75rem; box-shadow: 0 1px 2px rgba(0,0,0,.05); outline: none; cursor: pointer; max-width: 240px; }
+  .q-select select:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent); }
+  .q-select svg { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); pointer-events: none; }
+  .q-form-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .875rem 1.25rem; background: color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 0 0 .75rem .75rem; }
+  .q-result { padding: 2.5rem 0 2rem; max-width: 640px; }
+  .q-big { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .q-big span { color: var(--muted-foreground); font-size: 28px; letter-spacing: -.02em; }
+  .q-verdict { color: var(--muted-foreground); font-size: 16px; margin-top: .5rem; }
+  .q-result .actions { margin-top: 1.25rem; }
+  .q-recap { margin-top: 2rem; border: 1px solid var(--border); border-radius: .75rem; }
+  .q-row { display: grid; grid-template-columns: 36px 1fr auto 16px; gap: .875rem; align-items: center; padding: .625rem .875rem; border-bottom: 1px solid var(--border); }
+  .q-row:last-child { border-bottom: 0; }
+  .q-row .muted { font-size: 12px; }
+  .q-row .ok { color: #16a34a; }
+  .q-row .bad { color: #dc2626; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .viewer { animation: none; }
+    .is-loading::after { animation-duration: 1.6s; }
+  }
+  @media (max-width: 720px) {
+    .site-header .container { gap: 1rem; }
+    .input-wrap { width: 100%; }
+    .region { grid-template-columns: 1fr; gap: 1.25rem; }
+    .region .marks { grid-template-columns: 1fr 1fr; }
+    .region .marks .tile { height: auto; aspect-ratio: 1; }
+    .q-layout { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.25rem; }
+    .q-art .tile { max-width: 260px; margin: 0 auto; }
+    .q-meta { gap: .75rem; }
+    .q-row-f { grid-template-columns: 1fr; gap: .5rem; }
+    .q-form-foot { flex-direction: column; align-items: stretch; }
+  }
+  @media (max-width: 480px) {
+    .logo { display: none; }
+  }
+</style>
 </head>
-
 <body>
-    <div id="root">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-top">
-                    <div class="logo">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 214">
-                            <path d="M258,105.681l-3.841,13.29l-15.339-8.169l14.289-9.808L258,105.681z M250.702,49.524l-0.589-15.826l-22.407,3.713l-15.211-8.835l-26.991,2.074l-34.442-15.416l-27.682-1.383l-7.964-4.2l-18.924,2.996L62.946,6.808L46.634,9.292L34.163,2.071L21.871,5.938L2,18.666l10.294,10.525L9.016,34.21l4.404,12.292l8.271-2.33l3.047,9.27l29.987-1.741l1.178,16.85l-7.068,6.504l-5.813,36.619l-10.883-0.179l11.498,18.438l-8.732,14.98l8.425,7.017l-13.06,16.543l2.049,10.192l11.216,1.152l14.084,7.58l-4.481,3.969l5.608,12.24l11.805,8.323l7.99-7.682l18.694-11.293l50.678-1.639l8.937-16.543l15.288-5.147l8.169-21.382l15.185-11.319l-5.634-3.764l-6.786-16.824l25.249-42.278l21.434-7.605L250.702,49.524z"/>
-                        </svg>
-                        <span class="logo-text">all-spanish-cities</span>
-                    </div>
-                    <div class="hero-links">
-                        <a href="https://www.npmjs.com/package/all-spanish-cities" target="_blank" rel="noopener" class="github-link">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323h13.74v13.354H15.7V8.676h-3.55v10.004h-7.02z"/>
-                            </svg>
-                            <span>View on npm</span>
-                        </a>
-                        <a href="https://github.com/ByMykel/spanish-cities" target="_blank" rel="noopener" class="github-link">
-                            <svg viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                            </svg>
-                            <span>View on GitHub</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-main">
-                    <h1>Explore Spain</h1>
-                    <p>Discover all autonomies, provinces, and cities with their flags and coats of arms</p>
-                    <div class="search-container">
-                        <div class="search-wrapper">
-                            <div class="search-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                                </svg>
-                            </div>
-                            <input type="text" class="search-input" placeholder="Search by name..." id="searchInput">
-                            <button class="search-clear" id="searchClear" aria-label="Clear search">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="filters" id="filters">
-                            <select class="filter-select" id="filterAutonomy">
-                                <option value="">All autonomies</option>
-                            </select>
-                            <select class="filter-select" id="filterProvince">
-                                <option value="">All provinces</option>
-                            </select>
-                            <button class="filters-clear" id="filtersClear">Clear filters</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div id="app"><div class="container" style="padding-top:4rem;color:#71717a">Loading…</div></div>
 
-        <!-- Navigation -->
-        <nav class="nav-section">
-            <div class="nav-container">
-                <div class="tabs" id="tabs">
-                    <a href="?tab=autonomies" class="tab" data-tab="autonomies">
-                        Autonomies
-                        <span class="tab-count" id="count-autonomies">&mdash;</span>
-                    </a>
-                    <a href="?tab=provinces" class="tab" data-tab="provinces">
-                        Provinces
-                        <span class="tab-count" id="count-provinces">&mdash;</span>
-                    </a>
-                    <a href="?tab=cities" class="tab" data-tab="cities">
-                        Cities
-                        <span class="tab-count" id="count-cities">&mdash;</span>
-                    </a>
-                </div>
-                <div class="results-info" id="resultsInfo">
-                    Showing <span class="results-count" id="resultsCount">0</span> results
-                </div>
-            </div>
-        </nav>
+<script type="module">
+// Must be published to npm before this page is deployed - jsDelivr serves it from the registry.
+const LIBRARY_VERSION = '2.3.0';
+const LIBRARY_CDN = `https://cdn.jsdelivr.net/npm/all-spanish-cities@${LIBRARY_VERSION}/dist/esm/standalone/`;
+const PER_PAGE = 30;
 
-        <!-- Main Content -->
-        <main class="main">
-            <div class="items" id="items"></div>
-        </main>
+/* ---------- i18n ---------- */
+// Place names are the official INE names in both languages; only the interface is translated.
+const STR = {
+  en: {
+    locale: 'en-US', wiki: 'en', brand: 'Spanish Cities', spain: 'Spain',
+    explore: 'Explore', quiz: 'Quiz', language: 'Language', toggleTheme: 'Toggle theme',
+    homeTitle: 'Flags and coats of arms of Spain',
+    homeDesc: 'Browse every autonomous community, province and municipality in Spain, and view or download its flag and coat of arms.',
+    nouns: { autonomy: ['autonomous community', 'autonomous communities'], province: ['province', 'provinces'], city: ['municipality', 'municipalities'], result: ['result', 'results'], question: ['question', 'questions'] },
+    groups: { autonomy: 'Autonomous communities', province: 'Provinces', city: 'Municipalities' },
+    short: { autonomy: 'Communities', province: 'Provinces', city: 'Municipalities' },
+    kind: { autonomy: 'Autonomous community', province: 'Province', city: 'Municipality' },
+    img: { flag: 'Flag', coat: 'Coat of arms' },
+    noImg: { flag: 'No flag', coat: 'No coat of arms' },
+    imgOf: (w, name) => `${w === 'flag' ? 'Flag' : 'Coat of arms'} of ${name}`,
+    view: w => w === 'flag' ? 'View flag' : 'View coat of arms',
+    search: 'Search…', searchIn: name => `Search in ${name}…`, clear: 'Clear',
+    resultsFor: (n, q) => `${n} for “${q}”`, noResults: 'No results',
+    nothingNamed: (q, place) => `Nothing named “${q}”${place ? ` in ${place}` : ''}.`, clearSearch: 'Clear search',
+    page: (p, n) => `Page ${p} of ${n}`, previous: 'Previous', next: 'Next',
+    fAutonomy: 'Autonomous community', fProvince: 'Province', fProvinces: 'Provinces', fCities: 'Municipalities',
+    fWithCoat: 'With coat of arms', fWithFlag: 'With flag', fCode: 'INE code', ofPct: (total, pct) => `of ${total} · ${pct}%`,
+    playQuiz: 'Play quiz', download: 'Download', original: 'Original', close: 'Close',
+    citiesIn: link => `Municipalities in ${link}`, xOfY: (i, n) => `${i} of ${n}`,
+    quizDesc: 'Guess where each flag and coat of arms is from.',
+    quickPlay: 'Quick play', customGame: 'Custom game',
+    presets: [
+      ['Community flags', 'Name the autonomous community from its flag.'],
+      ['Province flags', 'Name the province from its flag.'],
+      ['Province coats of arms', 'Name the province from its coat of arms.'],
+      ['Provinces and communities', 'See a province flag, pick its community.'],
+      ['Municipalities of Spain', 'See a municipal coat of arms, pick its province.'],
+    ],
+    fGuess: 'Guess', fShow: 'Show', fWhere: 'Where', fAnswer: 'Answer with', fCount: 'Questions',
+    answer: { name: 'Its name', province: 'Its province', autonomy: 'Its community' },
+    allSpain: 'All of Spain', allProvinces: 'All provinces', start: 'Start quiz',
+    noneWith: w => `No places here have a ${w === 'flag' ? 'flag' : 'coat of arms'}.`, notEnough: 'Not enough places to choose from.',
+    onlyAvail: n => `only ${n} available`,
+    ask: {
+      autonomy: { name: 'Which autonomous community is this?' },
+      province: { name: 'Which province is this?', autonomy: 'Which autonomous community is this province in?' },
+      city: { name: 'Which municipality is this?', province: 'Which province is this municipality in?', autonomy: 'Which autonomous community is this municipality in?' },
+    },
+    change: 'Change', questionN: (n, total) => `Question <b>${n}</b> of ${total}`, score: 'Score', streak: 'Streak',
+    correct: 'Correct.', wrong: 'Not quite.', thatIs: link => `That's ${link}.`, isIn: (link, place) => `${link} is in ${place}.`,
+    seeResults: 'See results', pressKeys: n => `Press 1–${n} to answer.`, skip: 'Skip',
+    viewLarger: 'View larger', toIdentify: w => w === 'flag' ? 'Flag to identify' : 'Coat of arms to identify', backToAnswers: 'back to answers',
+    roundComplete: 'Round complete', verdicts: ['Perfect round.', 'Great round.', 'Not bad.', 'Keep practising.'], bestStreak: n => `Best streak: ${n}.`,
+    playAgain: 'Play again', changeGame: 'Change game', youSaid: x => `You said ${x}`, skipped: 'Skipped',
+    footData: 'Data from', footImages: 'Images from',
+    loadError: 'Could not load the data', loadErrorDesc: v => `all-spanish-cities@${v} could not be fetched from jsDelivr. Check your connection and try again.`, retry: 'Retry',
+  },
+  es: {
+    locale: 'es-ES', wiki: 'es', brand: 'Ciudades de España', spain: 'España',
+    explore: 'Explorar', quiz: 'Quiz', language: 'Idioma', toggleTheme: 'Cambiar tema',
+    homeTitle: 'Banderas y escudos de España',
+    homeDesc: 'Explora todas las comunidades autónomas, provincias y municipios de España, y consulta o descarga su bandera y su escudo.',
+    nouns: { autonomy: ['comunidad autónoma', 'comunidades autónomas'], province: ['provincia', 'provincias'], city: ['municipio', 'municipios'], result: ['resultado', 'resultados'], question: ['pregunta', 'preguntas'] },
+    groups: { autonomy: 'Comunidades autónomas', province: 'Provincias', city: 'Municipios' },
+    short: { autonomy: 'Comunidades', province: 'Provincias', city: 'Municipios' },
+    kind: { autonomy: 'Comunidad autónoma', province: 'Provincia', city: 'Municipio' },
+    img: { flag: 'Bandera', coat: 'Escudo' },
+    noImg: { flag: 'Sin bandera', coat: 'Sin escudo' },
+    imgOf: (w, name) => `${w === 'flag' ? 'Bandera' : 'Escudo'} de ${name}`,
+    view: w => w === 'flag' ? 'Ver bandera' : 'Ver escudo',
+    search: 'Buscar…', searchIn: name => `Buscar en ${name}…`, clear: 'Borrar',
+    resultsFor: (n, q) => `${n} para «${q}»`, noResults: 'Sin resultados',
+    nothingNamed: (q, place) => `No hay nada llamado «${q}»${place ? ` en ${place}` : ''}.`, clearSearch: 'Borrar búsqueda',
+    page: (p, n) => `Página ${p} de ${n}`, previous: 'Anterior', next: 'Siguiente',
+    fAutonomy: 'Comunidad autónoma', fProvince: 'Provincia', fProvinces: 'Provincias', fCities: 'Municipios',
+    fWithCoat: 'Con escudo', fWithFlag: 'Con bandera', fCode: 'Código INE', ofPct: (total, pct) => `de ${total} · ${pct} %`,
+    playQuiz: 'Jugar al quiz', download: 'Descargar', original: 'Original', close: 'Cerrar',
+    citiesIn: link => `Municipios de ${link}`, xOfY: (i, n) => `${i} de ${n}`,
+    quizDesc: 'Adivina de dónde es cada bandera y cada escudo.',
+    quickPlay: 'Partida rápida', customGame: 'Partida personalizada',
+    presets: [
+      ['Banderas de comunidades', 'Di qué comunidad autónoma es por su bandera.'],
+      ['Banderas de provincias', 'Di qué provincia es por su bandera.'],
+      ['Escudos de provincias', 'Di qué provincia es por su escudo.'],
+      ['Provincias y comunidades', 'Mira la bandera de una provincia y elige su comunidad.'],
+      ['Municipios de España', 'Mira el escudo de un municipio y elige su provincia.'],
+    ],
+    fGuess: 'Adivina', fShow: 'Muestra', fWhere: 'Dónde', fAnswer: 'Responde con', fCount: 'Preguntas',
+    answer: { name: 'Su nombre', province: 'Su provincia', autonomy: 'Su comunidad' },
+    allSpain: 'Toda España', allProvinces: 'Todas las provincias', start: 'Empezar',
+    noneWith: w => `Aquí no hay lugares con ${w === 'flag' ? 'bandera' : 'escudo'}.`, notEnough: 'No hay suficientes lugares para elegir.',
+    onlyAvail: n => `solo hay ${n}`,
+    ask: {
+      autonomy: { name: '¿Qué comunidad autónoma es esta?' },
+      province: { name: '¿Qué provincia es esta?', autonomy: '¿En qué comunidad autónoma está esta provincia?' },
+      city: { name: '¿Qué municipio es este?', province: '¿En qué provincia está este municipio?', autonomy: '¿En qué comunidad autónoma está este municipio?' },
+    },
+    change: 'Cambiar', questionN: (n, total) => `Pregunta <b>${n}</b> de ${total}`, score: 'Aciertos', streak: 'Racha',
+    correct: '¡Correcto!', wrong: 'Incorrecto.', thatIs: link => `Es ${link}.`, isIn: (link, place) => `${link} está en ${place}.`,
+    seeResults: 'Ver resultados', pressKeys: n => `Pulsa 1–${n} para responder.`, skip: 'Saltar',
+    viewLarger: 'Ver más grande', toIdentify: w => w === 'flag' ? 'Bandera por identificar' : 'Escudo por identificar', backToAnswers: 'volver a las respuestas',
+    roundComplete: 'Ronda terminada', verdicts: ['¡Ronda perfecta!', '¡Muy bien!', 'No está mal.', 'Sigue practicando.'], bestStreak: n => `Mejor racha: ${n}.`,
+    playAgain: 'Jugar otra vez', changeGame: 'Cambiar partida', youSaid: x => `Respondiste ${x}`, skipped: 'Saltada',
+    footData: 'Datos del', footImages: 'Imágenes de',
+    loadError: 'No se pudieron cargar los datos', loadErrorDesc: v => `No se pudo descargar all-spanish-cities@${v} desde jsDelivr. Comprueba tu conexión e inténtalo de nuevo.`, retry: 'Reintentar',
+  },
+};
+const LANGS = Object.keys(STR);
+const storage = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+function pickLang() {
+  const fromUrl = new URL(location).searchParams.get('lang');
+  if (LANGS.includes(fromUrl)) { storage.set('lang', fromUrl); return fromUrl; }
+  const saved = storage.get('lang');
+  if (LANGS.includes(saved)) return saved;
+  return (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en';
+}
+let lang = pickLang();
+let L = STR[lang];
+const fmt = n => n.toLocaleString(L.locale);
+const count = (n, noun) => `${fmt(n)} ${L.nouns[noun][n === 1 ? 0 : 1]}`;
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Data sourced from <a href="https://www.ine.es/" target="_blank" rel="noopener">INE</a> and <a href="https://wikipedia.org" target="_blank" rel="noopener">Wikipedia</a></p>
-            <p style="margin-top: 0.5rem;">Made with care by <a href="https://github.com/ByMykel" target="_blank" rel="noopener">ByMykel</a></p>
-        </footer>
+/* ---------- helpers ---------- */
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const ICON = {
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+  chevronRight: '<path d="m9 18 6-6-6-6"/>',
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  github: '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 
-        <!-- Scroll to top -->
-        <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/>
-            </svg>
-        </button>
+/* ---------- data ---------- */
+function showLoadError(error) {
+  console.error('[all-spanish-cities] dataset load failed', error);
+  document.documentElement.lang = lang;
+  app.innerHTML = `<main class="container"><div class="empty" style="margin-top:4rem"><h3>${L.loadError}</h3><p>${esc(L.loadErrorDesc(LIBRARY_VERSION))}</p><button class="btn btn-outline btn-sm" onclick="location.reload()">${L.retry}</button></div></main>`;
+}
+const [mA, mP, mC] = await Promise.all(['autonomies', 'provinces', 'cities'].map(n => import(`${LIBRARY_CDN}${n}.js`)))
+  .catch(error => { showLoadError(error); throw error; });
+
+const byName = (a, b) => a.name.localeCompare(b.name, 'es');
+const autonomies = mA.autonomies().map(e => ({ ...e, kind: 'autonomy' })).sort(byName);
+const provinces = mP.provinces().map(e => ({ ...e, kind: 'province' })).sort(byName);
+const cities = mC.cities().map(e => ({ ...e, kind: 'city' })).sort(byName);
+const autBy = new Map(autonomies.map(a => [a.code, a]));
+const provBy = new Map(provinces.map(p => [p.code, p]));
+const cityBy = new Map(cities.map(c => [c.code, c]));
+const citiesByProv = new Map(provinces.map(p => [p.code, cities.filter(c => c.code_province === p.code)]));
+const provincesOf = a => provinces.filter(p => p.code_autonomy === a.code);
+const citiesOf = p => citiesByProv.get(p.code) || [];
+const singleProv = a => provincesOf(a).length === 1;
+const key = e => `${e.kind}:${e.code}`;
+const find = k => { const [kind, code] = k.split(':'); return ({ autonomy: autBy, province: provBy, city: cityBy })[kind]?.get(code); };
+
+/* ---------- images ---------- */
+// Wikimedia PNG thumbnail of a Commons file: much lighter than the original SVG.
+const thumb = (url, w = 250) => {
+  const m = /\/wikipedia\/commons\/(\w\/\w\w)\/([^/]+)$/.exec(url);
+  return m ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${m[1]}/${m[2]}/${w}px-${m[2]}${/\.svg$/i.test(m[2]) ? '.png' : ''}` : url;
+};
+const has = (e, w) => w === 'flag' ? e.has_flag : e.has_coat_of_arms;
+const urlOf = (e, w) => w === 'flag' ? e.flag : e.coat_of_arms;
+// If the thumbnail fails, try the original; if that fails too, stop the spinner.
+const onImgError = (e, w) => `if(this.dataset.retry){this.parentNode.classList.remove('is-loading');this.remove()}else{this.dataset.retry=1;this.src='${esc(urlOf(e, w))}'}`;
+const loaded = `this.parentNode.classList.remove('is-loading')`;
+const tile = (e, w, size = 250) => has(e, w)
+  ? `<div class="tile is-loading"><img loading="lazy" src="${esc(thumb(urlOf(e, w), size))}" alt="${esc(L.imgOf(w, e.name))}" onload="${loaded}" onerror="${onImgError(e, w)}"></div>`
+  : `<div class="tile"><span class="none">${L.noImg[w]}</span></div>`;
+const thumbTile = (e, w) => `<div class="tile thumb${has(e, w) ? ' is-loading' : ''}">${has(e, w) ? `<img src="${esc(thumb(urlOf(e, w), 60))}" alt="" loading="lazy" onload="${loaded}" onerror="${onImgError(e, w)}">` : ''}</div>`;
+
+/* ---------- state (URL) ---------- */
+const KEYS = ['view', 'aut', 'prov', 'city', 'q', 'page'];
+const S = { view: '', aut: '', prov: '', city: '', q: '', page: 1 };
+const readURL = () => { const p = new URL(location).searchParams; for (const k of KEYS) S[k] = k === 'page' ? +p.get(k) || 1 : p.get(k) || ''; };
+const writeURL = push => {
+  const u = new URL(location);
+  for (const k of KEYS) (S[k] && !(k === 'page' && S.page === 1)) ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k);
+  push ? history.pushState({}, '', u) : history.replaceState({}, '', u);
+};
+// Navigation pushes history so the browser back button walks up the hierarchy.
+function go(aut = '', prov = '', city = '') {
+  // Single-province communities (Madrid, Asturias, Murcia…) skip straight to their municipalities.
+  if (aut && !prov && singleProv(autBy.get(aut))) prov = provincesOf(autBy.get(aut))[0].code;
+  Object.assign(S, { view: '', aut, prov, city, q: '', page: 1 });
+  writeURL(true); render(); window.scrollTo({ top: 0 });
+}
+const goTo = e => e.kind === 'autonomy' ? go(e.code) : e.kind === 'province' ? go(e.code_autonomy, e.code) : go(e.code_autonomy, e.code_province, e.code);
+function navTo(target) {
+  if (!target) return go();
+  const [k, code] = target.split('=');
+  if (k === 'aut') return go(code);
+  const p = provBy.get(code); go(p.code_autonomy, p.code);
+}
+// Shareable URL of a place's page, for links that open in a new tab.
+function placeUrl(e) {
+  const p = new URLSearchParams();
+  const prov = e.kind === 'province' ? e.code : e.code_province || (e.kind === 'autonomy' && singleProv(e) ? provincesOf(e)[0].code : '');
+  p.set('aut', e.kind === 'autonomy' ? e.code : e.code_autonomy);
+  if (prov) p.set('prov', prov);
+  if (e.kind === 'city') p.set('city', e.code);
+  return '?' + p.toString();
+}
+
+/* ---------- explore ---------- */
+// The place the page is about: a municipality, a province or a community.
+function region() {
+  if (S.city) return cityBy.get(S.city) || null;
+  const aut = S.aut && autBy.get(S.aut);
+  if (S.prov && !(aut && singleProv(aut))) return provBy.get(S.prov) || null;
+  return aut || null;
+}
+// Municipality page: alphabetical neighbours inside the same province.
+function siblings(c) {
+  const list = citiesOf(provBy.get(c.code_province));
+  const i = list.indexOf(c);
+  return { list, i, prev: list[i - 1], next: list[i + 1] };
+}
+// What the grid shows: children of the current level, or search results scoped to it.
+function view() {
+  const aut = S.aut && autBy.get(S.aut), prov = S.prov && provBy.get(S.prov);
+  if (S.city) return { city: true };
+  if (S.q.trim()) {
+    const q = norm(S.q.trim());
+    const inScope = e => (!aut || e.code_autonomy === aut.code || (e.kind === 'autonomy' && e.code === aut.code)) && (!prov || e.code_province === prov.code);
+    const hit = e => norm(e.name).includes(q) && inScope(e);
+    return { search: true, groups: [
+      ['autonomy', prov || aut ? [] : autonomies.filter(hit)],
+      ['province', prov ? [] : provinces.filter(hit)],
+      ['city', cities.filter(hit)],
+    ].filter(([, l]) => l.length) };
+  }
+  if (prov) return { items: citiesOf(prov), noun: 'city' };
+  if (aut) return { items: provincesOf(aut), noun: 'province' };
+  return { items: autonomies, noun: 'autonomy' };
+}
+function subOf(e, inSearch) {
+  if (e.kind === 'autonomy') return singleProv(e) ? count(citiesOf(provincesOf(e)[0]).length, 'city') : count(provincesOf(e).length, 'province');
+  if (e.kind === 'province') return inSearch ? autBy.get(e.code_autonomy)?.name : count(citiesOf(e).length, 'city');
+  return inSearch ? provBy.get(e.code_province)?.name : '';
+}
+const itemHTML = (e, inSearch) => `<div class="g-item" data-open="${key(e)}" tabindex="0" role="link">
+  <div class="media">${tile(e, 'flag')}${tile(e, 'coat')}</div>
+  <div class="title">${esc(e.name)}${e.kind !== 'city' ? icon('chevronRight') : ''}</div>
+  <div class="sub">${esc(subOf(e, inSearch) ?? '')}</div></div>`;
+
+function breadcrumb() {
+  const aut = S.aut && autBy.get(S.aut), prov = S.prov && provBy.get(S.prov), city = S.city && cityBy.get(S.city);
+  const crumbs = [[L.spain, '']];
+  if (aut) crumbs.push([aut.name, `aut=${aut.code}`]);
+  if (prov && !singleProv(aut)) crumbs.push([prov.name, `prov=${prov.code}`]);
+  if (city) crumbs.push([city.name, '']);
+  return `<nav class="breadcrumb" aria-label="breadcrumb">${crumbs.map(([name, target], i) => i === crumbs.length - 1 && !S.q
+    ? `<span class="cur" aria-current="page">${esc(name)}</span>`
+    : `<a data-nav="${target}" href="${target ? '?' + target.replace('prov=', `aut=${aut.code}&prov=`) : '?'}">${esc(name)}</a>`).join(icon('chevronRight'))}</nav>`;
+}
+
+function pagination(total) {
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  if (pages === 1) return '';
+  const p = S.page, nums = [];
+  for (let i = 1; i <= pages; i++) if (i === 1 || i === pages || Math.abs(i - p) <= 1) nums.push(i); else if (nums.at(-1) !== '…') nums.push('…');
+  return `<nav class="pagination" aria-label="pagination">
+    <button class="btn btn-ghost" data-page="${p - 1}" ${p === 1 ? 'disabled' : ''}>${icon('chevronLeft')}${L.previous}</button>
+    ${nums.map(n => n === '…' ? '<span class="dots">…</span>' : `<button class="btn btn-ghost btn-icon ${n === p ? 'on' : ''}" data-page="${n}" ${n === p ? 'aria-current="page"' : ''}>${fmt(n)}</button>`).join('')}
+    <button class="btn btn-ghost" data-page="${p + 1}" ${p === pages ? 'disabled' : ''}>${L.next}${icon('chevronRight')}</button></nav>`;
+}
+
+// Header for any place: big flag + coat of arms (click = full-screen viewer), name, facts, actions.
+function regionHeader(r) {
+  const isCity = r.kind === 'city';
+  const muni = isCity ? [] : r.kind === 'province' ? citiesOf(r) : cities.filter(c => c.code_autonomy === r.code);
+  const provs = r.kind === 'autonomy' ? provincesOf(r) : [];
+  const stat = k => { const n = muni.filter(c => c[k]).length; return `${fmt(n)} <small>${L.ofPct(fmt(muni.length), Math.round(n / muni.length * 100))}</small>`; };
+  const aut = r.kind !== 'autonomy' ? autBy.get(r.code_autonomy) : null;
+  const prov = isCity ? provBy.get(r.code_province) : null;
+  const autLink = aut && `<a data-nav="aut=${aut.code}">${esc(aut.name)}</a>`;
+  const facts = isCity ? [
+    !singleProv(aut) && [L.fProvince, `<a data-nav="prov=${prov.code}">${esc(prov.name)}</a>`],
+    [L.fAutonomy, autLink],
+    [L.fCode, r.code],
+  ] : [
+    aut && [L.fAutonomy, autLink],
+    provs.length > 1 && [L.fProvinces, fmt(provs.length)],
+    [L.fCities, fmt(muni.length)],
+    [L.fWithCoat, stat('has_coat_of_arms')],
+    [L.fWithFlag, stat('has_flag')],
+    [L.fCode, r.code],
+  ];
+  const big = w => has(r, w)
+    ? `<button class="tile is-loading" data-view="${w}" title="${L.view(w)}" aria-label="${L.view(w)}"><img src="${esc(thumb(urlOf(r, w), 500))}" alt="${esc(L.imgOf(w, r.name))}" onload="${loaded}" onerror="${onImgError(r, w)}"></button>`
+    : `<div class="tile"><span class="none">${L.noImg[w]}</span></div>`;
+  const dl = w => has(r, w) ? `<button class="btn btn-outline btn-sm" data-dlr="${w}">${icon('download')}${L.img[w]}</button>` : '';
+  return `<div class="crumbs-row" style="padding-top:2rem">${breadcrumb()}</div>
+    <section class="region">
+      <div class="marks">${big('flag')}${big('coat')}</div>
+      <div>
+        <div class="kind">${L.kind[r.kind]}</div>
+        <h1>${esc(r.name)}</h1>
+        <dl class="facts">${facts.filter(Boolean).map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
+        <div class="actions">${dl('flag')}${dl('coat')}${isCity ? '' : `<button class="btn btn-outline btn-sm" data-qfrom="${key(r)}">${L.playQuiz}</button>`}
+          <a class="btn btn-ghost btn-sm" href="https://${L.wiki}.wikipedia.org/w/index.php?search=${encodeURIComponent(r.name.split('/')[0])}" target="_blank" rel="noopener">Wikipedia${icon('external')}</a></div>
+      </div>
+    </section>`;
+}
+
+// Below a municipality's header: previous / next municipality in the same province.
+function cityFooter(c) {
+  const { list, i, prev, next } = siblings(c);
+  if (list.length < 2) return '';
+  const prov = provBy.get(c.code_province);
+  const card = (e, dir) => !e ? '<div></div>' : `<button class="pn ${dir}" data-goto="${key(e)}">
+      ${dir === 'prev' ? thumbTile(e, 'coat') : ''}
+      <div><div class="muted">${dir === 'prev' ? L.previous : L.next}</div><div class="strong">${esc(e.name)}</div></div>
+      ${dir === 'next' ? thumbTile(e, 'coat') : ''}</button>`;
+  return `<div class="list-head"><span>${L.citiesIn(`<a class="link" data-nav="prov=${prov.code}">${esc(prov.name)}</a>`)}</span><span>${L.xOfY(fmt(i + 1), fmt(list.length))}</span></div>
+    <nav class="prev-next">${card(prev, 'prev')}${card(next, 'next')}</nav>`;
+}
+
+function exploreView() {
+  const r = region(), v = view();
+  const head = r ? regionHeader(r) : `<div class="page-head"><div><h1>${L.homeTitle}</h1><p>${L.homeDesc}</p></div></div>`;
+  const search = `<div class="input-wrap" role="search">${icon('search')}<input class="input" id="q" placeholder="${esc(r ? L.searchIn(r.name) : L.search)}" aria-label="${esc(r ? L.searchIn(r.name) : L.search)}" value="${esc(S.q)}" autocomplete="off">
+    ${S.q ? `<button class="btn btn-ghost btn-sm btn-icon clear" data-clear aria-label="${L.clear}">${icon('x')}</button>` : '<span class="kbd" aria-hidden="true">/</span>'}</div>`;
+  let body;
+  if (v.city) body = cityFooter(r);
+  else if (v.search) {
+    const total = v.groups.reduce((n, [, l]) => n + l.length, 0);
+    body = `<div class="list-head"><span>${esc(L.resultsFor(count(total, 'result'), S.q))}</span>${search}</div>` + (total ? v.groups.map(([kind, list]) => {
+      const shown = kind === 'city' ? list.slice((S.page - 1) * PER_PAGE, S.page * PER_PAGE) : list;
+      return `<div class="group-label"><span>${L.groups[kind]}</span><span>${fmt(list.length)}</span></div>
+        <div class="gallery">${shown.map(e => itemHTML(e, true)).join('')}</div>${kind === 'city' ? pagination(list.length) : ''}`;
+    }).join('') : `<div class="empty"><h3>${L.noResults}</h3><p>${esc(L.nothingNamed(S.q, r?.name))}</p><button class="btn btn-outline btn-sm" data-clear>${L.clearSearch}</button></div>`);
+  } else {
+    const items = v.items.slice((S.page - 1) * PER_PAGE, S.page * PER_PAGE);
+    const pages = Math.ceil(v.items.length / PER_PAGE);
+    body = `<div class="list-head"><span>${count(v.items.length, v.noun)}</span><div class="right">${pages > 1 ? `<span>${L.page(fmt(S.page), fmt(pages))}</span>` : ''}${search}</div></div>
+      <div class="gallery">${items.map(e => itemHTML(e, false)).join('')}</div>${pagination(v.items.length)}`;
+  }
+  return [head, body, r ? r.name : ''];
+}
+
+/* ---------- quiz ---------- */
+// cfg: what to guess (level), which image (show), scope (aut/prov), how to answer, round length.
+const PRESETS = [
+  { level: 'autonomy', show: 'flag', answer: 'name' },
+  { level: 'province', show: 'flag', answer: 'name' },
+  { level: 'province', show: 'coat', answer: 'name' },
+  { level: 'province', show: 'flag', answer: 'autonomy' },
+  { level: 'city', show: 'coat', answer: 'province' },
+];
+const CFG_DEFAULT = { level: 'province', show: 'flag', aut: '', prov: '', answer: 'name', count: 10 };
+const Q = { stage: 'setup', cfg: { ...CFG_DEFAULT }, len: 10, q: null, picked: null, log: [], streak: 0, best: 0 };
+const pickRandom = list => list[Math.floor(Math.random() * list.length)];
+const shuffled = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function inScope(cfg, level) {
+  let l = { autonomy: autonomies, province: provinces, city: cities }[level];
+  if (cfg.aut) l = l.filter(e => (level === 'autonomy' ? e.code : e.code_autonomy) === cfg.aut);
+  if (cfg.prov && level !== 'autonomy') l = l.filter(e => (level === 'province' ? e.code : e.code_province) === cfg.prov);
+  return l;
+}
+const validAnswers = cfg => ['name', cfg.level === 'city' && !cfg.prov && 'province', cfg.level !== 'autonomy' && !cfg.aut && 'autonomy'].filter(Boolean);
+function fixCfg(cfg) {
+  if (cfg.level === 'autonomy') { cfg.aut = ''; cfg.prov = ''; }
+  if (cfg.level !== 'city') cfg.prov = '';
+  if (cfg.prov && provBy.get(cfg.prov)?.code_autonomy !== cfg.aut) cfg.prov = '';
+  if (!validAnswers(cfg).includes(cfg.answer)) cfg.answer = 'name';
+  return cfg;
+}
+const questionPool = cfg => inScope(cfg, cfg.level).filter(e => has(e, cfg.show));
+const optionPool = cfg => cfg.answer === 'name' ? inScope(cfg, cfg.level) : cfg.answer === 'province' ? inScope({ ...cfg, prov: '' }, 'province') : autonomies;
+const answerOf = (cfg, e) => cfg.answer === 'name' ? e : cfg.answer === 'province' ? provBy.get(e.code_province) : autBy.get(e.code_autonomy);
+const scopeName = cfg => (cfg.prov && provBy.get(cfg.prov).name) || (cfg.aut && autBy.get(cfg.aut).name) || L.allSpain;
+const askOf = cfg => L.ask[cfg.level][cfg.answer];
+
+function startQuiz(cfg = Q.cfg) {
+  Q.cfg = fixCfg({ ...cfg });
+  Object.assign(Q, { stage: 'play', log: [], streak: 0, len: Math.min(Q.cfg.count, questionPool(Q.cfg).length) });
+  newQuestion();
+  if (S.view !== 'quiz') { S.view = 'quiz'; S.q = ''; writeURL(true); }
+  render(); window.scrollTo({ top: 0 });
+}
+function newQuestion() {
+  const seen = new Set(Q.log.map(l => l.subject));
+  const subject = pickRandom(questionPool(Q.cfg).filter(e => !seen.has(e)));
+  const answer = answerOf(Q.cfg, subject);
+  const others = shuffled(optionPool(Q.cfg).filter(x => x !== answer)).slice(0, 3);
+  Q.q = { subject, answer, options: shuffled([answer, ...others]) };
+  Q.picked = null;
+}
+function answerQuiz(code) {
+  if (Q.picked || Q.stage !== 'play') return;
+  Q.picked = code;
+  const ok = code === Q.q.answer.code;
+  Q.log.push({ ...Q.q, picked: code, ok });
+  Q.streak = ok ? Q.streak + 1 : 0;
+  Q.best = Math.max(Q.best, Q.streak);
+  patchQuiz();
+}
+// Answering only changes the options, the feedback line, the score and the progress bar.
+// Swap just those, so the image isn't rebuilt (a full re-render made it blink).
+function patchQuiz() {
+  const next = document.createElement('template');
+  next.innerHTML = quizPlay();
+  for (const sel of ['.q-opts', '.q-foot', '.q-meta', '.q-progress']) {
+    const cur = app.querySelector(sel), fresh = next.content.querySelector(sel);
+    if (cur && fresh) cur.replaceWith(fresh);
+  }
+  app.querySelector('.q-foot [data-qnext]')?.focus({ preventScroll: true });
+}
+function nextQuiz() {
+  if (Q.stage !== 'play') return;
+  if (!Q.picked) { Q.log.push({ ...Q.q, picked: null, ok: false }); Q.streak = 0; } // skipped
+  if (Q.log.length >= Q.len) Q.stage = 'done'; else newQuestion();
+  render();
+}
+// Quiz limited to the place being browsed (the "Play quiz" button on a place page).
+function quizFrom(r) {
+  if (r.kind === 'autonomy') return singleProv(r)
+    ? { level: 'city', show: 'coat', aut: r.code, prov: provincesOf(r)[0].code, answer: 'name' }
+    : { level: 'province', show: 'flag', aut: r.code, answer: 'name' };
+  return { level: 'city', show: 'coat', aut: r.code_autonomy, prov: r.code, answer: 'name' };
+}
+const quizTitle = c => `${L.short[c.level]} · ${esc(scopeName(c))} · ${L.img[c.show]}`;
+
+const toggle = (k, opts) => `<div class="tabs">${opts.map(([v, l]) => `<button class="${String(Q.cfg[k]) === String(v) ? 'on' : ''}" data-qcfg="${k}=${v}">${l}</button>`).join('')}</div>`;
+const qselect = (id, value, opts, label) => `<div class="q-select"><select id="${id}" aria-label="${esc(label)}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === value ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${icon('chevronDown')}</div>`;
+
+function quizSetup() {
+  const c = Q.cfg, pool = questionPool(c), opts = optionPool(c), len = Math.min(c.count, pool.length);
+  const sample = p => { const l = questionPool(fixCfg({ ...CFG_DEFAULT, ...p })); return [0, 1, 2].map(i => l[Math.floor(i * l.length / 3)]).filter(Boolean); };
+  const answers = validAnswers(c);
+  const blocked = !pool.length ? L.noneWith(c.show) : opts.length < 2 ? L.notEnough : '';
+  const row = (label, control) => `<div class="q-row-f"><div class="q-label">${label}</div><div>${control}</div></div>`;
+  const summary = `${askOf(c)} · ${count(len, 'question')}${len < c.count ? ` (${L.onlyAvail(fmt(pool.length))})` : ''}`;
+  return `
+    <div class="list-head"><span>${L.quickPlay}</span></div>
+    <div class="q-presets">${PRESETS.map((p, i) => `<button class="q-preset" data-qpreset="${i}">
+      <div class="q-preset-imgs">${sample(p).map(e => thumbTile(e, p.show)).join('')}</div>
+      <div class="strong">${L.presets[i][0]}</div><div class="muted">${L.presets[i][1]}</div></button>`).join('')}</div>
+    <div class="list-head" style="margin-top:2.5rem"><span>${L.customGame}</span></div>
+    <div class="q-form">
+      ${row(L.fGuess, toggle('level', ['autonomy', 'province', 'city'].map(k => [k, L.short[k]])))}
+      ${row(L.fShow, toggle('show', [['flag', L.img.flag], ['coat', L.img.coat]]))}
+      ${c.level !== 'autonomy' ? row(L.fWhere, `<div class="q-inline">${qselect('qaut', c.aut, [['', L.allSpain], ...autonomies.map(a => [a.code, a.name])], L.fAutonomy)}
+        ${c.level === 'city' && c.aut && !singleProv(autBy.get(c.aut)) ? qselect('qprov', c.prov, [['', L.allProvinces], ...provincesOf(autBy.get(c.aut)).map(p => [p.code, p.name])], L.fProvince) : ''}</div>`) : ''}
+      ${answers.length > 1 ? row(L.fAnswer, toggle('answer', answers.map(a => [a, L.answer[a]]))) : ''}
+      ${row(L.fCount, toggle('count', [[10, '10'], [20, '20'], [50, '50']]))}
+      <div class="q-form-foot"><span class="muted">${blocked || summary}</span>
+        <button class="btn btn-primary btn-sm" data-qstart ${blocked ? 'disabled' : ''}>${L.start}</button></div>
+    </div>`;
+}
+
+function quizPlay() {
+  const c = Q.cfg, { subject, answer, options } = Q.q, picked = !!Q.picked, n = Q.log.length + (picked ? 0 : 1);
+  const opt = (o, i) => {
+    const state = !picked ? '' : o === answer ? 'right' : o.code === Q.picked ? 'wrong' : 'dim';
+    return `<button class="q-opt ${state}" data-answer="${o.code}" ${picked ? 'disabled' : ''}><span class="kbd">${i + 1}</span><span>${esc(o.name)}</span>${state === 'right' ? icon('check') : state === 'wrong' ? icon('x') : ''}</button>`;
+  };
+  // Opens in a new tab so the game isn't lost.
+  const link = `<a class="link" href="${placeUrl(subject)}" target="_blank" rel="noopener">${esc(subject.name)}</a>`;
+  const named = c.answer === 'name' ? L.thatIs(link) : L.isIn(link, esc(answer.name));
+  return `
+    <div class="list-head"><span>${quizTitle(c)} <button class="btn btn-ghost btn-sm" data-qsetup>${L.change}</button></span>
+      <div class="right q-meta"><span>${L.questionN(fmt(n), fmt(Q.len))}</span><span>${L.score} <b>${fmt(Q.log.filter(l => l.ok).length)}</b></span><span>${L.streak} <b>${fmt(Q.streak)}</b></span></div></div>
+    <div class="q-progress" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.len}" aria-valuenow="${Q.log.length}"><i style="width:${Q.log.length / Q.len * 100}%"></i></div>
+    <section class="q-layout">
+      <div class="q-art"><button class="tile is-loading" data-qzoom title="${L.viewLarger}" aria-label="${L.viewLarger}"><img src="${esc(thumb(urlOf(subject, c.show), 500))}" alt="${L.toIdentify(c.show)}" draggable="false" onload="${loaded}"><span class="shield" aria-hidden="true"></span></button></div>
+      <div>
+        <div class="q-kind">${L.img[c.show]}</div>
+        <h2 class="q-ask">${askOf(c)}</h2>
+        <div class="q-opts">${options.map(opt).join('')}</div>
+        <div class="q-foot" aria-live="polite">${picked
+          ? `<span>${Q.picked === answer.code ? L.correct : L.wrong} ${named}</span><button class="btn btn-primary btn-sm" data-qnext>${n === Q.len ? L.seeResults : L.next}<span class="kbd kbd-dark">Enter</span></button>`
+          : `<span class="muted">${L.pressKeys(options.length)}</span><button class="btn btn-ghost btn-sm" data-qnext>${L.skip}</button>`}</div>
+      </div>
+    </section>`;
+}
+
+function quizDone() {
+  const c = Q.cfg, right = Q.log.filter(l => l.ok).length;
+  const verdict = L.verdicts[right === Q.len ? 0 : right >= Q.len * .7 ? 1 : right >= Q.len * .4 ? 2 : 3];
+  const answerKind = c.answer === 'name' ? c.level : c.answer;
+  const row = l => `<div class="q-row">
+      ${thumbTile(l.subject, c.show)}
+      <div><a class="strong link-plain" href="${placeUrl(l.subject)}" target="_blank" rel="noopener">${esc(l.subject.name)}</a>${c.answer !== 'name' ? `<div class="muted">${esc(l.answer.name)}</div>` : ''}</div>
+      <div class="muted">${l.ok ? '' : l.picked ? esc(L.youSaid(find(`${answerKind}:${l.picked}`)?.name ?? '')) : L.skipped}</div>
+      <span class="${l.ok ? 'ok' : 'bad'}">${icon(l.ok ? 'check' : 'x')}</span></div>`;
+  return `
+    <div class="list-head"><span>${quizTitle(c)}</span><div class="right q-meta"><span>${L.roundComplete}</span></div></div>
+    <div class="q-progress"><i style="width:100%"></i></div>
+    <section class="q-result">
+      <div class="q-big">${fmt(right)}<span>/${fmt(Q.len)}</span></div>
+      <p class="q-verdict">${verdict} ${L.bestStreak(fmt(Q.best))}</p>
+      <div class="actions"><button class="btn btn-primary btn-sm" data-qagain>${L.playAgain}<span class="kbd kbd-dark">Enter</span></button><button class="btn btn-outline btn-sm" data-qsetup>${L.changeGame}</button></div>
+      <div class="q-recap">${Q.log.map(row).join('')}</div>
+    </section>`;
+}
+
+function quizView() {
+  const body = Q.stage === 'play' ? quizPlay() : Q.stage === 'done' ? quizDone() : quizSetup();
+  return [`<div class="page-head"><div><h1>${L.quiz}</h1><p>${L.quizDesc}</p></div></div>`, body, L.quiz];
+}
+function openQuiz() {
+  if (Q.stage === 'done') Q.stage = 'setup';
+  S.view = 'quiz'; S.q = ''; writeURL(true); render(); window.scrollTo({ top: 0 });
+}
+
+/* ---------- page shell ---------- */
+function render() {
+  document.documentElement.lang = lang;
+  const quiz = S.view === 'quiz';
+  // A quiz link opened in a fresh tab has no game yet: show the setup.
+  if (quiz && Q.stage === 'play' && !Q.q) Q.stage = 'setup';
+  const [head, body, title] = quiz ? quizView() : exploreView();
+  document.title = title ? `${title} · ${L.brand}` : `${L.brand} · ${L.homeTitle}`;
+  const dark = document.documentElement.classList.contains('dark');
+  app.innerHTML = `
+  <header class="site-header"><div class="container">
+    <a class="logo" data-nav="" href="?">${L.brand}</a>
+    <nav class="nav"><a class="${quiz ? '' : 'on'}" data-nav="" href="?" ${quiz ? '' : 'aria-current="page"'}>${L.explore}</a><a class="${quiz ? 'on' : ''}" data-quiz href="?view=quiz" ${quiz ? 'aria-current="page"' : ''}>${L.quiz}</a></nav>
+    <div class="header-right">
+      <div class="lang" role="group" aria-label="${L.language}">${LANGS.map(l => `<button class="${l === lang ? 'on' : ''}" data-lang="${l}" lang="${l}" aria-pressed="${l === lang}" title="${l === 'es' ? 'Español' : 'English'}"><img src="flag-${l}.svg" alt="" width="14" height="14">${l.toUpperCase()}</button>`).join('')}</div>
+      <a class="btn btn-ghost btn-icon" href="https://github.com/ByMykel/spanish-cities" target="_blank" rel="noopener" aria-label="GitHub">${icon('github')}</a>
+      <button class="btn btn-ghost btn-icon" data-theme aria-label="${L.toggleTheme}">${icon(dark ? 'sun' : 'moon')}</button>
+    </div></div></header>
+  <main class="container">
+    ${head}
+    ${body}
+  </main>
+  <footer class="site-footer"><div class="container">
+    <span>${L.footData} <a class="link" href="https://www.ine.es/" target="_blank" rel="noopener">INE</a> · ${L.footImages} <a class="link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></span>
+      </div></footer>`;
+
+  document.getElementById('q')?.addEventListener('input', ev => {
+    const pos = ev.target.selectionStart;
+    S.q = ev.target.value; S.page = 1; writeURL(false); render();
+    const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos);
+  });
+  document.getElementById('qaut')?.addEventListener('change', ev => { Q.cfg.aut = ev.target.value; Q.cfg.prov = ''; fixCfg(Q.cfg); render(); });
+  document.getElementById('qprov')?.addEventListener('change', ev => { Q.cfg.prov = ev.target.value; fixCfg(Q.cfg); render(); });
+}
+
+/* ---------- full-screen viewer ---------- */
+function mountViewer(el, label) {
+  el.className = 'viewer';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', label);
+  el._return = document.activeElement;
+  document.body.appendChild(el);
+  document.body.style.overflow = 'hidden';
+  el.querySelector('[data-vclose]').focus();
+}
+function openViewer(e, w) {
+  closeViewer();
+  const avail = ['flag', 'coat'].filter(x => has(e, x));
+  if (!avail.includes(w)) return;
+  const el = document.createElement('div');
+  el.innerHTML = `
+    <div class="viewer-top">
+      <div><div class="viewer-name">${esc(e.name)}</div><div class="viewer-kind">${L.img[w]}</div></div>
+      <button class="btn btn-icon viewer-btn" data-vclose aria-label="${L.close}">${icon('x')}</button>
     </div>
-
-    <script type="module">
-        // Must be published to npm before this page is deployed - jsDelivr
-        // serves it from the registry.
-        const LIBRARY_VERSION = '2.3.0';
-        const LIBRARY_CDN = `https://cdn.jsdelivr.net/npm/all-spanish-cities@${LIBRARY_VERSION}/dist/esm/standalone/`;
-
-        const modules = {};
-
-        function loadDataset(name) {
-            // import() caches, but hold the promise so concurrent callers
-            // (a tab switch mid-render) share one request.
-            modules[name] ??= import(`${LIBRARY_CDN}${name}.js`).then(
-                (module) => {
-                    showTabCount(name, module[name]().length);
-                    return module;
-                },
-                (error) => {
-                    // Uncache, or a retry replays the same rejection forever.
-                    delete modules[name];
-                    throw error;
-                }
-            );
-
-            return modules[name];
-        }
-
-        async function query(name, filters = {}) {
-            const module = await loadDataset(name);
-            return module[name](filters);
-        }
-
-        const isLoaded = (name) => name in modules;
-
-        // Each count waits for its own tab: loading all three up front just for
-        // the numbers would pull the ~720 KB of city data on first paint.
-        function showTabCount(name, total) {
-            const el = document.getElementById(`count-${name}`);
-            if (el) el.textContent = total.toLocaleString();
-        }
-
-        // State
-        const ITEMS_PER_PAGE = 24;
-        let currentEntities = [];
-        let filteredEntities = [];
-        let currentPage = 1;
-        let totalPages = 1;
-
-        // URL helpers
-        function getParam(key) {
-            return new URLSearchParams(window.location.search).get(key);
-        }
-
-        function updateURL(params) {
-            const url = new URL(window.location);
-            for (const [key, value] of Object.entries(params)) {
-                if (value && value !== '1' && value !== '') {
-                    url.searchParams.set(key, value);
-                } else {
-                    url.searchParams.delete(key);
-                }
-            }
-            history.pushState({}, '', url);
-        }
-
-        // Get current tab
-        function getCurrentTab() {
-            return getParam('tab') || 'autonomies';
-        }
-
-        // Update tab UI
-        function updateTabUI(tab) {
-            document.querySelectorAll('.tab').forEach(tabEl => {
-                const tabName = tabEl.dataset.tab;
-                if (tabName === tab) {
-                    tabEl.classList.add('active');
-                } else {
-                    tabEl.classList.remove('active');
-                }
-            });
-        }
-
-        // Get entities by tab
-        async function getEntitiesByTab(search = '') {
-            const tab = getCurrentTab();
-
-            updateTabUI(tab);
-
-            const filters = {};
-            if (search) filters.name = search;
-
-            // The library applies these, so the page does not filter twice.
-            if (tab === 'cities') {
-                const autonomy = getParam('autonomy');
-                const province = getParam('province');
-
-                if (autonomy) filters.code_autonomy = autonomy;
-                if (province) filters.code_province = province;
-            }
-
-            return query(tab === 'provinces' || tab === 'cities' ? tab : 'autonomies', filters);
-        }
-
-        // Update results count
-        function updateResultsCount(count) {
-            const resultsInfo = document.getElementById('resultsInfo');
-            if (totalPages <= 1) {
-                resultsInfo.innerHTML = `Showing <span class="results-count">${count.toLocaleString()}</span> results`;
-            } else {
-                const start = (currentPage - 1) * ITEMS_PER_PAGE + 1;
-                const end = Math.min(currentPage * ITEMS_PER_PAGE, count);
-                resultsInfo.innerHTML = `Showing <span class="results-count">${start.toLocaleString()}-${end.toLocaleString()}</span> of <span class="results-count">${count.toLocaleString()}</span> results`;
-            }
-        }
-
-        // Create loading skeleton
-        function createLoadingSkeleton() {
-            const skeleton = document.createElement('div');
-            skeleton.className = 'loading-skeleton';
-            skeleton.innerHTML = `
-                <div class="card__media"></div>
-                <div class="card__content">
-                    <div class="skeleton-text"></div>
-                </div>
-            `;
-            return skeleton;
-        }
-
-        // Create empty state
-        function createEmptyState(searchTerm) {
-            const empty = document.createElement('div');
-            empty.className = 'empty-state';
-            empty.innerHTML = `
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
-                </svg>
-                <h3>No results found</h3>
-            `;
-
-            // searchTerm comes from the URL, so it must never reach innerHTML.
-            const message = document.createElement('p');
-            message.textContent = `No matches for "${searchTerm}". Try a different search term.`;
-            empty.appendChild(message);
-
-            return empty;
-        }
-
-        function createErrorState(error) {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'empty-state';
-            wrapper.innerHTML = `
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
-                </svg>
-                <h3>Could not load the data</h3>
-            `;
-
-            const message = document.createElement('p');
-            message.textContent = `all-spanish-cities@${LIBRARY_VERSION} could not be fetched from jsDelivr. Check your connection and try again.`;
-            wrapper.appendChild(message);
-
-            const retry = document.createElement('button');
-            retry.className = 'filters-clear visible';
-            retry.type = 'button';
-            retry.textContent = 'Retry';
-            retry.addEventListener('click', () => {
-                renderEntities(document.getElementById('searchInput').value);
-            });
-            wrapper.appendChild(retry);
-
-            console.error('[all-spanish-cities] dataset load failed', error);
-
-            return wrapper;
-        }
-
-        // Download icon SVG
-        const downloadIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
-        </svg>`;
-
-        const spinnerIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
-        </svg>`;
-
-        // Download function
-        async function downloadImage(url, filename, button) {
-            button.classList.add('downloading');
-            button.innerHTML = spinnerIconSvg;
-
-            try {
-                const response = await fetch(url);
-                const blob = await response.blob();
-                const blobUrl = URL.createObjectURL(blob);
-
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = filename;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-
-                URL.revokeObjectURL(blobUrl);
-            } catch (error) {
-                // Fallback: open in new tab
-                window.open(url, '_blank');
-            } finally {
-                button.classList.remove('downloading');
-                button.innerHTML = downloadIconSvg;
-            }
-        }
-
-        // Create download button
-        function createDownloadButton(url, entityName, type) {
-            const button = document.createElement('button');
-            button.className = 'card__download';
-            button.innerHTML = downloadIconSvg;
-            button.title = `Download ${type}`;
-            button.setAttribute('aria-label', `Download ${type} of ${entityName}`);
-
-            // Get file extension from URL
-            const ext = url.split('.').pop().split('?')[0].toLowerCase() || 'svg';
-            const safeName = entityName.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-            const filename = `${safeName}_${type.toLowerCase()}.${ext}`;
-
-            button.addEventListener('click', (e) => {
-                e.stopPropagation();
-                downloadImage(url, filename, button);
-            });
-
-            return button;
-        }
-
-        function createMediaItem(entity, kind) {
-            const isFlag = kind === 'Flag';
-            const url = isFlag ? entity.flag : entity.coat_of_arms;
-            const known = isFlag ? entity.has_flag : entity.has_coat_of_arms;
-
-            const item = document.createElement('div');
-            item.className = known
-                ? 'card__media-item loading'
-                : 'card__media-item card__media-item--empty';
-
-            // When the entity has no image of this kind the URL is a generic
-            // placeholder, so there is nothing worth showing or downloading.
-            if (known) {
-                const img = document.createElement('img');
-                img.src = url;
-                img.alt = `${isFlag ? 'Flag' : 'Coat of arms'} of ${entity.name}`;
-                img.loading = 'lazy';
-                img.decoding = 'async';
-                img.onload = () => {
-                    img.classList.add('loaded');
-                    item.classList.remove('loading');
-                };
-                img.onerror = () => {
-                    item.classList.remove('loading');
-                    item.classList.add('card__media-item--empty');
-                    img.remove();
-                    item.querySelector('.card__download')?.remove();
-                };
-
-                item.appendChild(img);
-                item.appendChild(createDownloadButton(url, entity.name, kind));
-            }
-
-            const label = document.createElement('span');
-            label.className = 'card__media-label';
-            label.textContent = known ? kind : `No ${kind.toLowerCase()}`;
-            item.appendChild(label);
-
-            return item;
-        }
-
-        function createCard(entity) {
-            const card = document.createElement('div');
-            card.className = 'card';
-
-            const media = document.createElement('div');
-            media.className = 'card__media';
-            media.appendChild(createMediaItem(entity, 'Flag'));
-            media.appendChild(createMediaItem(entity, 'Coat'));
-            card.appendChild(media);
-
-            const content = document.createElement('div');
-            content.className = 'card__content';
-
-            const name = document.createElement('span');
-            name.className = 'card__name';
-            name.textContent = entity.name;
-            content.appendChild(name);
-
-            const code = document.createElement('span');
-            code.className = 'card__code';
-            code.textContent = entity.code;
-            content.appendChild(code);
-
-            card.appendChild(content);
-
-            return card;
-        }
-
-        // Get page range for pagination buttons
-        function getPageRange(current, total) {
-            const delta = 2;
-            const range = [];
-            const left = Math.max(2, current - delta);
-            const right = Math.min(total - 1, current + delta);
-
-            range.push(1);
-            if (left > 2) range.push('...');
-            for (let i = left; i <= right; i++) range.push(i);
-            if (right < total - 1) range.push('...');
-            if (total > 1) range.push(total);
-
-            return range;
-        }
-
-        // Create pagination controls
-        function createPagination() {
-            if (totalPages <= 1) return null;
-
-            const nav = document.createElement('nav');
-            nav.className = 'pagination';
-            nav.setAttribute('aria-label', 'Pagination');
-
-            // Previous button
-            const prevBtn = document.createElement('button');
-            prevBtn.className = 'pagination__btn';
-            prevBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>`;
-            prevBtn.disabled = currentPage === 1;
-            prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
-            nav.appendChild(prevBtn);
-
-            // Page buttons
-            const pages = getPageRange(currentPage, totalPages);
-            pages.forEach(page => {
-                if (page === '...') {
-                    const ellipsis = document.createElement('span');
-                    ellipsis.className = 'pagination__ellipsis';
-                    ellipsis.textContent = '...';
-                    nav.appendChild(ellipsis);
-                } else {
-                    const btn = document.createElement('button');
-                    btn.className = 'pagination__btn' + (page === currentPage ? ' pagination__btn--active' : '');
-                    btn.textContent = page;
-                    btn.addEventListener('click', () => goToPage(page));
-                    nav.appendChild(btn);
-                }
-            });
-
-            // Next button
-            const nextBtn = document.createElement('button');
-            nextBtn.className = 'pagination__btn';
-            nextBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>`;
-            nextBtn.disabled = currentPage === totalPages;
-            nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
-            nav.appendChild(nextBtn);
-
-            return nav;
-        }
-
-        // Navigate to a page
-        function goToPage(page) {
-            if (page < 1 || page > totalPages || page === currentPage) return;
-            currentPage = page;
-            updateURL({ page: String(page) });
-            renderPage();
-            const hero = document.querySelector('.hero');
-            window.scrollTo({ top: hero.offsetTop + hero.offsetHeight + 1, behavior: 'smooth' });
-        }
-
-        // Render current page of items
-        function renderPage() {
-            const itemsContainer = document.getElementById('items');
-            const fragment = document.createDocumentFragment();
-
-            const start = (currentPage - 1) * ITEMS_PER_PAGE;
-            const end = start + ITEMS_PER_PAGE;
-            const pageItems = filteredEntities.slice(start, end);
-
-            pageItems.forEach(entity => {
-                fragment.appendChild(createCard(entity));
-            });
-
-            // Add pagination
-            const pagination = createPagination();
-            if (pagination) fragment.appendChild(pagination);
-
-            itemsContainer.innerHTML = '';
-            itemsContainer.appendChild(fragment);
-
-            updateResultsCount(filteredEntities.length);
-        }
-
-        // Show/hide filters and populate dropdowns
-        async function updateFiltersUI() {
-            const tab = getCurrentTab();
-            const filtersEl = document.getElementById('filters');
-            const autonomySelect = document.getElementById('filterAutonomy');
-            const provinceSelect = document.getElementById('filterProvince');
-            const clearBtn = document.getElementById('filtersClear');
-
-            if (tab !== 'cities') {
-                filtersEl.classList.remove('visible');
-                return;
-            }
-
-            filtersEl.classList.add('visible');
-
-            // Use URL params as source of truth for current values
-            const selectedAutonomy = getParam('autonomy') || '';
-            const selectedProvince = getParam('province') || '';
-
-            // Populate autonomies dropdown
-            const autonomiesData = await query('autonomies');
-            autonomySelect.innerHTML = '<option value="">All autonomies</option>';
-            autonomiesData.sort((a, b) => a.name.localeCompare(b.name)).forEach(a => {
-                const option = document.createElement('option');
-                option.value = a.code;
-                option.textContent = a.name;
-                autonomySelect.appendChild(option);
-            });
-            autonomySelect.value = selectedAutonomy;
-
-            // Populate provinces dropdown (filtered by selected autonomy)
-            const filteredProvinces = await query(
-                'provinces',
-                selectedAutonomy ? { code_autonomy: selectedAutonomy } : {}
-            );
-            provinceSelect.innerHTML = '<option value="">All provinces</option>';
-            filteredProvinces.sort((a, b) => a.name.localeCompare(b.name)).forEach(p => {
-                const option = document.createElement('option');
-                option.value = p.code;
-                option.textContent = p.name;
-                provinceSelect.appendChild(option);
-            });
-            provinceSelect.value = selectedProvince;
-
-            clearBtn.classList.toggle('visible', !!(selectedAutonomy || selectedProvince));
-        }
-
-        // Render entities
-        async function renderEntities(searchTerm = '') {
-            const itemsContainer = document.getElementById('items');
-            const tab = getCurrentTab();
-
-            // Only show skeletons on first (uncached) load
-            if (!isLoaded(tab)) {
-                itemsContainer.innerHTML = '';
-                for (let i = 0; i < 8; i++) {
-                    itemsContainer.appendChild(createLoadingSkeleton());
-                }
-            }
-
-            try {
-                await updateFiltersUI();
-
-                    currentEntities = await getEntitiesByTab(searchTerm);
-            } catch (error) {
-                itemsContainer.innerHTML = '';
-                itemsContainer.appendChild(createErrorState(error));
-                updateResultsCount(0);
-                return;
-            }
-
-            filteredEntities = currentEntities;
-            totalPages = Math.max(1, Math.ceil(filteredEntities.length / ITEMS_PER_PAGE));
-            const urlPage = parseInt(getParam('page')) || 1;
-            currentPage = Math.min(Math.max(1, urlPage), totalPages);
-
-            if (filteredEntities.length === 0 && (searchTerm || document.getElementById('filterAutonomy').value || document.getElementById('filterProvince').value)) {
-                itemsContainer.innerHTML = '';
-                updateResultsCount(0);
-                itemsContainer.appendChild(createEmptyState(searchTerm || 'selected filters'));
-                return;
-            }
-
-            renderPage();
-        }
-
-        // Setup search
-        function setupSearch() {
-            const searchInput = document.getElementById('searchInput');
-            const searchClear = document.getElementById('searchClear');
-            let debounceTimeout;
-
-            searchInput.addEventListener('input', (e) => {
-                const value = e.target.value;
-                searchClear.classList.toggle('visible', value.length > 0);
-
-                clearTimeout(debounceTimeout);
-                debounceTimeout = setTimeout(() => {
-                    updateURL({ q: value, page: '1' });
-                    renderEntities(value);
-                }, 300);
-            });
-
-            searchClear.addEventListener('click', () => {
-                searchInput.value = '';
-                searchClear.classList.remove('visible');
-                searchInput.focus();
-                updateURL({ q: '', page: '1' });
-                renderEntities();
-            });
-
-            // Keyboard shortcut
-            document.addEventListener('keydown', (e) => {
-                if (e.key === '/' && document.activeElement !== searchInput) {
-                    e.preventDefault();
-                    searchInput.focus();
-                }
-                if (e.key === 'Escape' && document.activeElement === searchInput) {
-                    searchInput.blur();
-                }
-            });
-        }
-
-        // Setup filters
-        function setupFilters() {
-            const autonomySelect = document.getElementById('filterAutonomy');
-            const provinceSelect = document.getElementById('filterProvince');
-            const clearBtn = document.getElementById('filtersClear');
-
-            autonomySelect.addEventListener('change', () => {
-                // Reset province when autonomy changes
-                provinceSelect.value = '';
-                updateURL({ autonomy: autonomySelect.value, province: '', page: '1' });
-                const searchInput = document.getElementById('searchInput');
-                renderEntities(searchInput.value);
-            });
-
-            provinceSelect.addEventListener('change', () => {
-                updateURL({ province: provinceSelect.value, page: '1' });
-                const searchInput = document.getElementById('searchInput');
-                renderEntities(searchInput.value);
-            });
-
-            clearBtn.addEventListener('click', () => {
-                autonomySelect.value = '';
-                provinceSelect.value = '';
-                updateURL({ autonomy: '', province: '', page: '1' });
-                const searchInput = document.getElementById('searchInput');
-                renderEntities(searchInput.value);
-            });
-        }
-
-        // Setup tabs
-        function setupTabs() {
-            document.querySelectorAll('.tab').forEach(tab => {
-                tab.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const newTab = tab.dataset.tab;
-                    // Clear filters when switching tabs
-                    document.getElementById('filterAutonomy').value = '';
-                    document.getElementById('filterProvince').value = '';
-                    updateURL({ tab: newTab, page: '1', autonomy: '', province: '' });
-
-                    const searchInput = document.getElementById('searchInput');
-                    renderEntities(searchInput.value);
-                });
-            });
-        }
-
-        // Setup scroll to top
-        function setupScrollToTop() {
-            const scrollTop = document.getElementById('scrollTop');
-            let visible = false;
-            let queued = false;
-
-            // Passive and frame-coalesced: a scroll listener that writes to the
-            // DOM on every event janks the scroll.
-            window.addEventListener('scroll', () => {
-                if (queued) return;
-                queued = true;
-
-                requestAnimationFrame(() => {
-                    queued = false;
-
-                    const shouldShow = window.scrollY > 500;
-                    if (shouldShow === visible) return;
-
-                    visible = shouldShow;
-                    scrollTop.classList.toggle('visible', shouldShow);
-                });
-            }, { passive: true });
-
-            scrollTop.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        }
-
-        // Restore filter state from URL
-        function restoreFiltersFromURL() {
-            document.getElementById('filterAutonomy').value = getParam('autonomy') || '';
-            document.getElementById('filterProvince').value = getParam('province') || '';
-        }
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            const initialSearch = getParam('q') || '';
-            const searchInput = document.getElementById('searchInput');
-            const searchClear = document.getElementById('searchClear');
-
-            if (initialSearch) {
-                searchInput.value = initialSearch;
-                searchClear.classList.add('visible');
-            }
-
-            restoreFiltersFromURL();
-            renderEntities(initialSearch);
-            setupSearch();
-            setupFilters();
-            setupTabs();
-            setupScrollToTop();
-        });
-
-        window.addEventListener('popstate', () => {
-            const searchInput = document.getElementById('searchInput');
-            const searchClear = document.getElementById('searchClear');
-            const q = getParam('q') || '';
-            searchInput.value = q;
-            searchClear.classList.toggle('visible', q.length > 0);
-            restoreFiltersFromURL();
-            renderEntities(q);
-        });
-    </script>
+    <div class="viewer-stage is-loading" data-vclose-bg><img src="${esc(urlOf(e, w))}" alt="${esc(L.imgOf(w, e.name))}" onload="${loaded}" onerror="${loaded}"></div>
+    <div class="viewer-bottom">
+      ${avail.length > 1 ? `<div class="viewer-seg">${avail.map(x => `<button class="${x === w ? 'on' : ''}" data-vswitch="${x}">${L.img[x]}</button>`).join('')}</div>` : '<div></div>'}
+      <div class="actions">
+        <a class="btn btn-sm viewer-btn" href="${esc(urlOf(e, w))}" target="_blank" rel="noopener">${icon('external')}${L.original}</a>
+        <button class="btn btn-sm viewer-btn" data-vdl>${icon('download')}${L.download}</button>
+      </div>
+    </div>`;
+  el.addEventListener('click', ev => {
+    if (ev.target.closest('[data-vclose]') || ev.target.matches('[data-vclose-bg]')) return closeViewer();
+    const sw = ev.target.closest('[data-vswitch]'); if (sw) return openViewer(e, sw.dataset.vswitch);
+    if (ev.target.closest('[data-vdl]')) download(e, w);
+  });
+  el._switch = () => avail.length > 1 && openViewer(e, avail.find(x => x !== w));
+  mountViewer(el, L.imgOf(w, e.name));
+}
+// Quiz version: no name, no original link, no download; a transparent layer hides the file from right-click.
+function openQuizViewer() {
+  closeViewer();
+  const c = Q.cfg, n = Q.log.length + (Q.picked ? 0 : 1);
+  const el = document.createElement('div');
+  el.innerHTML = `
+    <div class="viewer-top">
+      <div><div class="viewer-name">${L.questionN(fmt(n), fmt(Q.len)).replace(/<\/?b>/g, '')}</div><div class="viewer-kind">${L.img[c.show]}</div></div>
+      <button class="btn btn-icon viewer-btn" data-vclose aria-label="${L.close}">${icon('x')}</button>
+    </div>
+    <div class="viewer-stage is-loading"><img src="${esc(urlOf(Q.q.subject, c.show))}" alt="${L.toIdentify(c.show)}" draggable="false" onload="${loaded}" onerror="${loaded}"><div class="shield" data-vclose-bg></div></div>
+    <div class="viewer-bottom"><span class="viewer-kind">${esc(askOf(c))}</span><span class="viewer-kind"><span class="kbd">Esc</span> ${L.backToAnswers}</span></div>`;
+  el.addEventListener('click', ev => { if (ev.target.closest('[data-vclose]') || ev.target.matches('[data-vclose-bg]')) closeViewer(); });
+  el._switch = () => {};
+  mountViewer(el, L.toIdentify(c.show));
+}
+function closeViewer() {
+  const el = document.querySelector('.viewer');
+  if (!el) return;
+  el.remove();
+  document.body.style.overflow = '';
+  el._return?.focus?.();
+}
+
+async function download(e, w) {
+  const url = urlOf(e, w);
+  try {
+    const blob = await (await fetch(url)).blob();
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `${norm(e.name).replace(/[^a-z0-9]+/g, '-')}-${w}.${url.split('.').pop()}` });
+    a.click(); URL.revokeObjectURL(a.href);
+  } catch { window.open(url, '_blank'); }
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click', ev => {
+  const t = ev.target;
+  // Let modified clicks (new tab / window) on real links behave natively.
+  if (t.closest('a[href]') && (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1)) return;
+  const lng = t.closest('[data-lang]');
+  if (lng) { lang = lng.dataset.lang; L = STR[lang]; storage.set('lang', lang); const u = new URL(location); u.searchParams.delete('lang'); history.replaceState({}, '', u); return render(); }
+  if (t.closest('[data-theme]')) { const dark = document.documentElement.classList.toggle('dark'); storage.set('theme', dark ? 'dark' : 'light'); return render(); }
+  if (t.closest('[data-quiz]')) { ev.preventDefault(); return openQuiz(); }
+  const qa = t.closest('[data-answer]'); if (qa) return answerQuiz(qa.dataset.answer);
+  if (t.closest('[data-qzoom]')) return openQuizViewer();
+  if (t.closest('[data-qnext]')) return nextQuiz();
+  if (t.closest('[data-qagain]') || t.closest('[data-qstart]')) return startQuiz();
+  if (t.closest('[data-qsetup]')) { Q.stage = 'setup'; return render(); }
+  const qp = t.closest('[data-qpreset]'); if (qp) return startQuiz({ ...CFG_DEFAULT, count: Q.cfg.count, ...PRESETS[+qp.dataset.qpreset] });
+  const qc = t.closest('[data-qcfg]'); if (qc) { const [k, v] = qc.dataset.qcfg.split('='); Q.cfg[k] = k === 'count' ? +v : v; fixCfg(Q.cfg); return render(); }
+  const qf = t.closest('[data-qfrom]'); if (qf) return startQuiz({ ...CFG_DEFAULT, ...quizFrom(find(qf.dataset.qfrom)) });
+  const pg = t.closest('[data-page]');
+  if (pg && !pg.disabled) { S.page = +pg.dataset.page; writeURL(false); render(); return window.scrollTo({ top: 0 }); }
+  if (t.closest('[data-clear]')) { S.q = ''; S.page = 1; writeURL(false); render(); return document.getElementById('q')?.focus(); }
+  const vw = t.closest('[data-view]'); if (vw) return openViewer(region(), vw.dataset.view);
+  const dlr = t.closest('[data-dlr]'); if (dlr) return download(region(), dlr.dataset.dlr);
+  const gt = t.closest('[data-goto]'); if (gt) return goTo(find(gt.dataset.goto));
+  const nav = t.closest('[data-nav]'); if (nav) { ev.preventDefault(); return navTo(nav.dataset.nav); }
+  const o = t.closest('[data-open]'); if (o) goTo(find(o.dataset.open));
+});
+app.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('.g-item')) goTo(find(ev.target.dataset.open)); });
+document.addEventListener('keydown', e => {
+  const viewer = document.querySelector('.viewer');
+  if (viewer) {
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') viewer._switch();
+    return;
+  }
+  const typing = e.target.closest('input, textarea, select, [contenteditable]');
+  if (S.view === 'quiz') {
+    if (typing) return;
+    const opts = Q.stage === 'play' ? Q.q.options : [];
+    if (/^[1-4]$/.test(e.key) && opts[+e.key - 1]) return answerQuiz(opts[+e.key - 1].code);
+    if (e.key === 'Enter' && Q.stage === 'done') { e.preventDefault(); return startQuiz(); }
+    if (e.key === 'Enter' && Q.stage === 'play' && Q.picked) { e.preventDefault(); return nextQuiz(); }
+    return;
+  }
+  if (e.key === 'Escape' && S.q) { S.q = ''; writeURL(false); return render(); }
+  if (typing) return;
+  if (e.key === '/' && document.getElementById('q')) { e.preventDefault(); return document.getElementById('q').focus(); }
+  // On a municipality page, ← → step through the province.
+  if (S.city && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const s = siblings(cityBy.get(S.city)), next = e.key === 'ArrowLeft' ? s.prev : s.next;
+    if (next) goTo(next);
+  }
+});
+window.addEventListener('popstate', () => { closeViewer(); readURL(); render(); });
+
+readURL();
+render();
+</script>
 </body>
-
 </html>
